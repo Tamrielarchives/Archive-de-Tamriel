@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b18">
+<title>Les Archives de Tamriel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#343b30,#111713 75%);color:#e9dfc8;font:17px Georgia,serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:24px}
+h1,h2{color:#dfc58b}
+h1{text-align:center;letter-spacing:3px}
+header{text-align:center;color:#d1b578;letter-spacing:4px}
+small{color:#b6ad98}
+button,select{font:inherit;color:inherit;background:#262d25;border:1px solid #82704b;border-radius:8px;padding:14px;width:100%;margin:6px 0}
+button{cursor:pointer}
+.primary{background:#d1b578;color:#171b18;font-weight:bold}
+.good{background:#315c39}
+.bad{background:#773b38}
+hr{border:0;border-top:1px solid #82704b;margin:24px 0}
+label{display:block;margin-top:16px}
+progress{width:100%;accent-color:#d1b578}
+p{line-height:1.6}
+.crest{font-size:65px;text-align:center;color:#d1b578}
+</style>
+</head>
+<body>
+<main>
+<div class="crest">✧</div>
+<header>THE ELDER SCROLLS</header>
+<h1>LES ARCHIVES DE TAMRIEL</h1>
+<hr>
+<section id="app"></section>
+</main>
+<script>
+const bank=`Skyrim|0|Quel dragon attaque Helgen ?|Alduin|Odahviing|Paarthurnax|Durnehviir|Alduin interrompt l'exécution du héros.
+Skyrim|0|Qui dirige les Sombrages ?|Ulfric|Tullius|Balgruuf|Arngeir|Ulfric dirige la rébellion depuis Vendeaume.
+Skyrim|1|Quel dragon est capturé à Fort-Dragon ?|Odahviing|Alduin|Sahloknir|Mirmulnir|Il transporte ensuite le Dovahkiin à Skuldafn.
+Skyrim|1|Qui dirige les Grises-Barbes ?|Paarthurnax|Arngeir|Borri|Wulfgar|Paarthurnax enseigne la Voie de la Voix.
+Skyrim|2|Qui fonda la Voie de la Voix ?|Jurgen Parlevent|Ysgramor|Wulfharth|Miraak|Jurgen développa une philosophie pacifique du Thu'um.
+Skyrim|2|Quel dragon est prisonnier du Cairn de l'Âme ?|Durnehviir|Vulthuryol|Odahviing|Sahrotaar|Son pacte avec les Maîtres Idéaux le lie au Cairn.
+Skyrim|3|Quel dragon se cache à Griffenoire ?|Vulthuryol|Krosulhah|Relonikiv|Sahrotaar|Un cri sur le globe lumineux le fait apparaître.
+Skyrim|3|Qui est le gardien de la Chantrie d'Auri-El ?|Gelebor|Vyrthur|Neloth|Savos Aren|Gelebor est un chevalier-paladin elfe des neiges.
+Divinités|0|Quel prince règne sur la folie ?|Sheogorath|Molag Bal|Boéthia|Méphala|Sheogorath règne sur les Îles Trémensides.
+Divinités|0|Qui est le dieu dragon du temps ?|Akatosh|Arkay|Stendarr|Julianos|Akatosh est associé au temps.
+Divinités|1|Quel prince règne sur Apocrypha ?|Hermaeus Mora|Péryite|Malacath|Hircine|Apocrypha renferme des connaissances interdites.
+Divinités|1|Quel prince est à l'origine du vampirisme ?|Molag Bal|Mehrunes Dagon|Nocturne|Clavicus Vile|Molag Bal est le prince de la domination.
+Divinités|2|Quel prince est associé à Trinimac ?|Malacath|Jyggalag|Namira|Péryite|Les mythes orques relient Malacath à la transformation de Trinimac.
+Divinités|2|Quel prince règne sur les Champs de chasse ?|Hircine|Méridia|Azura|Vaermina|Hircine est le prince de la chasse.
+Divinités|3|Quel prince est associé aux Énergies infinies ?|Méridia|Azura|Vaermina|Nocturne|Méridia est notamment associée à la lumière.
+Divinités|3|Quel prince représente l'ordre absolu ?|Jyggalag|Ithelia|Malacath|Péryite|Jyggalag fut maudit sous la forme de Sheogorath.
+Histoire|0|Quel peuple construisait des automates ?|Dwemers|Chimers|Falmers|Bosmers|Les Dwemers maîtrisaient des technologies avancées.
+Histoire|0|Quel continent se trouve au nord de Tamriel ?|Atmora|Akavir|Yokuda|Pyandonea|Les anciens Nordiques sont associés à Atmora.
+Histoire|1|Quel traité met fin à la Grande Guerre ?|Concordat de l'Or blanc|Pacte de Cœurébène|Armistice de Morrowind|Traité de Stros M'Kai|Il est signé en 4E 175.
+Histoire|1|De quel peuple descendent les Dunmers ?|Chimers|Falmers|Bosmers|Maormers|Leur transformation est traditionnellement attribuée à Azura.
+Histoire|2|Quel architecte tonal est lié à la disparition des Dwemers ?|Kagrenac|Dumac|Nerevar|Vivec|Ses expériences impliquaient le Cœur de Lorkhan.
+Histoire|2|Quel empereur est assassiné dans Skyrim ?|Titus Mede II|Uriel Septim VII|Reman III|Pelagius III|La Confrérie noire est chargée de son assassinat.
+Histoire|3|Quel événement est appelé le Miracle de la Paix ?|Déformation de l'Ouest|Nuit des Larmes|Crise d'Oblivion|Grande Guerre|Une Cassure du Dragon rend compatibles les fins de Daggerfall.
+Histoire|3|Quel territoire est associé aux Maormers ?|Pyandonea|Yokuda|Thras|Roscrea|Les Maormers sont les Elfes des mers.
+Cosmologie|0|Sur quel monde se trouve Tamriel ?|Nirn|Mundus|Aetherius|Oblivion|Tamriel est un continent de Nirn.
+Cosmologie|0|Où se trouvent les royaumes daedriques ?|Oblivion|Nirn|Akavir|Atmora|Oblivion comprend de nombreux plans.
+Cosmologie|1|Qui est associé à la création du monde mortel ?|Lorkhan|Magnus|Arkay|Sithis|Lorkhan est central dans les mythes de création.
+Cosmologie|1|Qui aurait créé le soleil en quittant Mundus ?|Magnus|Akatosh|Trinimac|Auri-El|Sa fuite aurait ouvert un passage vers Aetherius.
+Cosmologie|2|Qu'est-ce qu'une Cassure du Dragon ?|Une rupture du temps linéaire|La mort d'un dragon|Une guerre divine|La destruction de Nirn|Des événements contradictoires peuvent coexister.
+Cosmologie|2|Quelle est la Pierre de la Tour Rouge ?|Cœur de Lorkhan|Amulette des Rois|Bâton du Chaos|Œil de Magnus|La Tour Rouge est associée au Mont Écarlate.
+Cosmologie|3|Comment appelle-t-on un cycle cosmique ?|Kalpa|CHIM|Mantella|Numidium|Les kalpas sont des cycles du monde.
+Cosmologie|3|Quel est le nom khajiit de Lorkhan ?|Lorkhaj|Alkosh|Khenarthi|Magrus|Lorkhaj intervient dans les mythes de création khajiits.
+Jeux et quêtes|0|Quel jeu se déroule principalement en Cyrodiil ?|Oblivion|Morrowind|Daggerfall|Skyrim|Il s'agit du quatrième épisode principal.
+Jeux et quêtes|0|Quel est le premier DLC majeur de Skyrim ?|Dawnguard|Dragonborn|Hearthfire|Bloodmoon|Il oppose la Garde de l'Aube aux vampires.
+Jeux et quêtes|1|Quel antagoniste affronte le Nérévarine ?|Dagoth Ur|Miraak|Mankar Camoran|Jagar Tharn|Dagoth Ur est au centre de Morrowind.
+Jeux et quêtes|1|Qui dirige l'Aube mythique ?|Mankar Camoran|Martin Septim|Mannimarco|Lucien Lachance|Il dirige le culte de Mehrunes Dagon.
+Jeux et quêtes|2|Quels objets utilise Arniel Gane dans son expérience ?|Broyeur et une gemme spirituelle déformée|Volendrung et Wabbajack|Œil et Bâton de Magnus|Rasoir de Mehrunes et Azura|Arniel tente de reproduire la disparition des Dwemers.
+Jeux et quêtes|2|Comment se nomme le paradis de Mankar Camoran ?|Gaiar Alata|Quagmire|Apocrypha|Farfond|Le héros d'Oblivion visite ce royaume.
+Jeux et quêtes|3|Quel artefact Jagar Tharn brise-t-il dans Arena ?|Bâton du Chaos|Numidium|Mantella|Bâton de Magnus|Le héros doit retrouver ses fragments.
+Jeux et quêtes|3|Quelle gemme alimente le Numidium dans Daggerfall ?|Mantella|Étoile d'Azura|Cristal de la Loi|Pierre de Barenziah|La Mantella est centrale dans les différentes fins.`.split('\n').map(x=>x.split('|'));
 
+const app=document.getElementById('app');
+const levels=['Novice','Adepte','Expert','Légendaire'];
+let questions=[],index=0,score=0,streak=0,best=0,locked=false,history=[];
+let category='Tous',difficulty=1,mode='progressif',count=10;
+
+function shuffle(a){
+a=[...a];
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+
+function record(){
+try{return Number(localStorage.getItem('tamrielRecord')||0)}
+catch(e){return 0}
+}
+
+function home(){
+app.innerHTML=`
+<p style="text-align:center">40 questions • 5 domaines • 4 difficultés</p>
+<p style="text-align:center">Record personnel : ${record()}%</p>
+<label>Difficulté</label>
+<select id="difficulty">${levels.map((x,i)=>`<option value="${i}" ${i===difficulty?'selected':''}>${x}</option>`).join('')}</select>
+<label>Domaine de savoir</label>
+<select id="category">${['Tous','Skyrim','Divinités','Histoire','Cosmologie','Jeux et quêtes'].map(x=>`<option ${x===category?'selected':''}>${x}</option>`).join('')}</select>
+<label>Mode de jeu</label>
+<select id="mode">
+<option value="progressif" ${mode==='progressif'?'selected':''}>Progressif</option>
+<option value="pur" ${mode==='pur'?'selected':''}>Difficulté pure</option>
+</select>
+<label>Nombre de questions</label>
+<select id="count">${[5,10,20,40].map(n=>`<option ${n===count?'selected':''}>${n}</option>`).join('')}</select>
+<p><small>La partie est limitée au nombre de questions disponibles.</small></p>
+<button class="primary" onclick="start()">COMMENCER L'ÉPREUVE</button>
+<p style="text-align:center"><small>Application de fan non officielle</small></p>`;
+}
+
+function start(){
+difficulty=Number(document.getElementById('difficulty').value);
+category=document.getElementById('category').value;
+mode=document.getElementById('mode').value;
+count=Number(document.getElementById('count').value);
+questions=shuffle(bank.filter(q=>(category==='Tous'||q[0]===category)&&(mode==='pur'?Number(q[1])===difficulty:Number(q[1])<=difficulty))).slice(0,count);
+index=score=streak=best=0;
+history=[];
+quiz();
+}
+
+function quiz(){
+locked=false;
+let q=questions[index];
+let answers=shuffle(q.slice(3,7));
+app.innerHTML=`
+<small>Question ${index+1}/${questions.length} • Score ${score} • Série ${streak}</small>
+<progress value="${index}" max="${questions.length}"></progress>
+<p><small>${q[0]} — ${levels[Number(q[1])]}</small></p>
+<h2>${q[2]}</h2>
+<div id="answers"></div>
+<div id="feedback"></div>
+<hr>
+<button onclick="home()">Retour au menu</button>`;
+answers.forEach(a=>{
+let b=document.createElement('button');
+b.textContent=a;
+b.onclick=()=>answer(a,b);
+document.getElementById('answers').appendChild(b);
+});
+}
+
+function answer(a,b){
+if(locked)return;
+locked=true;
+let q=questions[index];
+let ok=a===q[3];
+if(ok){score++;streak++;best=Math.max(best,streak)}
+else streak=0;
+history.push({q,a,ok});
+document.querySelectorAll('#answers button').forEach(btn=>{
+btn.disabled=true;
+if(btn.textContent===q[3])btn.classList.add('good');
+});
+if(!ok)b.classList.add('bad');
+document.getElementById('feedback').innerHTML=`
+<h2>${ok?'✓ Bonne réponse !':'✗ Mauvaise réponse'}</h2>
+<p>${q[7]}</p>
+<button class="primary" onclick="next()">${index+1===questions.length?'VOIR MON RANG':'QUESTION SUIVANTE'}</button>`;
+}
+
+function next(){
+index++;
+if(index>=questions.length)finish();
+else quiz();
+}
+
+function finish(){
+let pct=Math.round(score/questions.length*100);
+try{localStorage.setItem('tamrielRecord',Math.max(record(),pct))}catch(e){}
+let rank=pct===100?'Maître du savoir':pct>=80?'Prêtre de la Phalène':pct>=60?'Érudit de Tamriel':pct>=40?'Apprenti mage':'Voyageur novice';
+app.innerHTML=`
+<div style="text-align:center">
+<small>ÉPREUVE TERMINÉE</small>
+<h1 style="font-size:60px">${pct}%</h1>
+<h2>${rank}</h2>
+<p>${score}/${questions.length} bonnes réponses</p>
+<p>Meilleure série : ${best}</p>
+<p>Record : ${record()}%</p>
+</div>
+<button class="primary" onclick="home()">NOUVELLE PARTIE</button>
+<hr><h2>Rapport de ton épreuve</h2>
+${history.map(h=>`<p><strong>${h.ok?'✓':'✗'} ${h.q[2]}</strong><br>Ta réponse : ${h.a}<br>Bonne réponse : ${h.q[3]}<br><small>${h.q[7]}</small></p><hr>`).join('')}`;
+}
+home();
+</script>
+</body>
+</html>
