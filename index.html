@@ -1,72 +1,3059 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171a18"><title>Archives de Tamriel V4.2</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39372a,#111713 65%);color:#e9dfc8;font:17px Georgia,serif;min-height:100vh}main{max-width:760px;margin:auto;padding:20px}header{text-align:center;padding:20px 0;border-bottom:1px solid #85734c}h1,h2,h3{color:#e2c78b}h1{font-size:clamp(26px,6vw,42px);letter-spacing:2px;margin:10px 0}small,label{color:#c4b99e}button,select,input{font:inherit;color:inherit;background:#252b24;border:1px solid #82704b;border-radius:8px;padding:14px;width:100%;margin:6px 0}button{cursor:pointer}button:disabled{opacity:.8}button.primary{background:#d1b578;color:#171b18;font-weight:bold}button.good{background:#315c39}button.bad{background:#773b38}.panel{background:#ffffff08;border:1px solid #706044;border-radius:12px;padding:16px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{text-align:center;background:#ffffff09;padding:12px;border-radius:8px}.stat b{display:block;color:#e2c78b;font-size:26px}progress{width:100%;accent-color:#d1b578}p{line-height:1.55}label{display:block;margin-top:12px}.crest{font-size:52px;color:#d1b578}nav{display:flex;gap:8px}hr{border:0;border-top:1px solid #706044}footer{text-align:center;padding:20px;font-size:12px;color:#b6ad98}</style>
-<main><header><div class="crest">✧</div><small>THE ELDER SCROLLS · ÉDITION IV</small><h1>LES ARCHIVES DE TAMRIEL</h1><small>La connaissance est une arme.</small></header><nav><button onclick="home()">Épreuves</button><button onclick="stats()">Profil</button><button type="button" id="relicNav">Reliques</button></nav><section id="app"></section><footer>Projet de fan non officiel · V4.2</footer></main>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171a18"><title>Archives de Tamriel V5.0</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39372a,#111713 65%);color:#e9dfc8;font:17px Georgia,serif;min-height:100vh}main{max-width:760px;margin:auto;padding:20px}header{text-align:center;padding:20px 0;border-bottom:1px solid #85734c}h1,h2,h3{color:#e2c78b}h1{font-size:clamp(26px,6vw,42px);letter-spacing:2px;margin:10px 0}small,label{color:#c4b99e}button,select,input{font:inherit;color:inherit;background:#252b24;border:1px solid #82704b;border-radius:8px;padding:14px;width:100%;margin:6px 0}button{cursor:pointer}button:disabled{opacity:.8}button.primary{background:#d1b578;color:#171b18;font-weight:bold}button.good{background:#315c39}button.bad{background:#773b38}.panel{background:#ffffff08;border:1px solid #706044;border-radius:12px;padding:16px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{text-align:center;background:#ffffff09;padding:12px;border-radius:8px}.stat b{display:block;color:#e2c78b;font-size:26px}progress{width:100%;accent-color:#d1b578}p{line-height:1.55}label{display:block;margin-top:12px}.crest{font-size:52px;color:#d1b578}nav{display:flex;gap:8px}hr{border:0;border-top:1px solid #706044}footer{text-align:center;padding:20px;font-size:12px;color:#b6ad98}</style>
+<main><header><div class="crest">✧</div><small>THE ELDER SCROLLS · ÉDITION V</small><h1>LES ARCHIVES DE TAMRIEL</h1><small>La connaissance est une arme.</small></header><nav><button onclick="home()">Épreuves</button><button onclick="stats()">Profil</button><button type="button" id="relicNav">Reliques</button></nav><section id="app"></section><footer>Projet de fan non officiel · V5.0</footer></main>
 
 <script>
-const bank=[["Skyrim", "0", "Quel dragon attaque Helgen ?", "Alduin", "Odahviing", "Paarthurnax", "Durnehviir", "Alduin interrompt l'exécution du héros."],
- ["Skyrim", "0", "Qui dirige les Sombrages ?", "Ulfric", "Tullius", "Balgruuf", "Arngeir", "Ulfric dirige la rébellion depuis Vendeaume."],
- ["Skyrim", "1", "Quel dragon est capturé à Fort-Dragon ?", "Odahviing", "Alduin", "Sahloknir", "Mirmulnir", "Il transporte ensuite le héros à Skuldafn."],
- ["Skyrim", "1", "Qui dirige les Grises-Barbes ?", "Paarthurnax", "Miraak", "Delphine", "Esbern", "Paarthurnax est leur maître."],
- ["Skyrim", "2", "Qui fonda la Voie de la Voix ?", "Jurgen Parlevent", "Ysgramor", "Olaf", "Tiber Septim", "Jurgen développa cette philosophie après une défaite nordique."],
- ["Skyrim", "2", "Quel dragon est lié au Cairn de l'Âme ?", "Durnehviir", "Sahrotaar", "Vulthuryol", "Krosulhah", "Son pacte avec les Maîtres Idéaux le lie au Cairn."],
- ["Skyrim", "3", "Quel dragon apparaît à Griffenoire ?", "Vulthuryol", "Sahrotaar", "Relonikiv", "Kruziikrel", "Un cri sur le globe lumineux le fait apparaître."],
- ["Skyrim", "3", "Quel dragon Miraak chevauche-t-il à Apocrypha ?", "Sahrotaar", "Odahviing", "Paarthurnax", "Durnehviir", "Sahrotaar peut être soumis par le cri Asservissement."],
- ["Divinités", "0", "Qui règne sur la folie ?", "Sheogorath", "Molag Bal", "Hircine", "Azura", "Sheogorath règne sur les Îles Trémensides."],
- ["Divinités", "0", "Qui est le dieu dragon du temps ?", "Akatosh", "Arkay", "Julianos", "Stendarr", "Akatosh est associé au temps."],
- ["Divinités", "1", "Qui règne sur Apocrypha ?", "Hermaeus Mora", "Péryite", "Malacath", "Hircine", "Apocrypha contient un immense savoir."],
- ["Divinités", "1", "Qui est associé à l'origine du vampirisme ?", "Molag Bal", "Nocturne", "Méridia", "Azura", "Molag Bal est le prince de la domination."],
- ["Divinités", "2", "Quel prince est associé à la transformation de Trinimac ?", "Malacath", "Jyggalag", "Namira", "Péryite", "Les récits orques associent Malacath à Trinimac."],
- ["Divinités", "2", "Qui règne sur les Champs de chasse ?", "Hircine", "Méphala", "Azura", "Vaermina", "Hircine est le prince de la chasse."],
- ["Divinités", "3", "Quel prince incarne l'ordre ?", "Jyggalag", "Ithelia", "Malacath", "Péryite", "Jyggalag fut maudit sous la forme de Sheogorath."],
- ["Divinités", "3", "Quel prince est associé aux Énergies infinies ?", "Méridia", "Azura", "Nocturne", "Namira", "Méridia est liée à l'énergie vitale."],
- ["Histoire", "0", "Quel peuple construisait des automates souterrains ?", "Dwemers", "Falmers", "Bosmers", "Ayléides", "Les Dwemers maîtrisaient des techniques avancées."],
- ["Histoire", "0", "Quel continent est associé aux ancêtres des Nordiques ?", "Atmora", "Akavir", "Yokuda", "Pyandonea", "Les migrations nordiques sont liées à Atmora."],
- ["Histoire", "1", "Quel traité termine la Grande Guerre ?", "Concordat de l'Or blanc", "Pacte de Cœurébène", "Armistice de Morrowind", "Traité de Stros M'Kai", "Il est signé en 4E 175."],
- ["Histoire", "1", "De quel peuple descendent les Dunmers ?", "Chimers", "Maormers", "Falmers", "Bosmers", "Leur transformation est attribuée à Azura."],
- ["Histoire", "2", "Quel architecte tonal est lié à la disparition dwemer ?", "Kagrenac", "Dumac", "Nerevar", "Vivec", "Ses expériences sur le Cœur sont liées à cette disparition mystérieuse."],
- ["Histoire", "2", "Quel empereur est assassiné dans Skyrim ?", "Titus Mede II", "Uriel Septim VII", "Reman III", "Pelagius III", "La Confrérie noire mène cette intrigue."],
- ["Histoire", "3", "Quel événement est appelé Miracle de la Paix ?", "Déformation de l'Ouest", "Nuit des Larmes", "Crise d'Oblivion", "Guerre du Premier Conseil", "Les fins de Daggerfall deviennent compatibles."],
- ["Histoire", "3", "Quel territoire est associé aux Maormers ?", "Pyandonea", "Thras", "Roscrea", "Yokuda", "Pyandonea est le domaine des Elfes des mers."],
- ["Cosmologie", "0", "Sur quel monde se trouve Tamriel ?", "Nirn", "Aetherius", "Oblivion", "Akavir", "Tamriel est un continent de Nirn."],
- ["Cosmologie", "0", "Où se trouvent les royaumes daedriques ?", "Oblivion", "Nirn", "Mundus", "Atmora", "Oblivion comprend de nombreux plans."],
- ["Cosmologie", "1", "Qui est associé à la conception du monde mortel ?", "Lorkhan", "Arkay", "Magnus", "Sithis", "Lorkhan est central dans les mythes de création."],
- ["Cosmologie", "1", "Qui aurait créé le soleil en quittant Mundus ?", "Magnus", "Akatosh", "Trinimac", "Arkay", "Sa fuite aurait ouvert un passage vers Aetherius."],
- ["Cosmologie", "2", "Qu'est-ce qu'une Cassure du Dragon ?", "Rupture de la linéarité temporelle", "Mort d'un dragon", "Destruction de Nirn", "Guerre daedrique", "Des événements contradictoires peuvent coexister."],
- ["Cosmologie", "2", "Quelle est la Pierre de la Tour Rouge ?", "Cœur de Lorkhan", "Amulette des Rois", "Œil de Magnus", "Bâton du Chaos", "La Tour Rouge est liée au Mont Écarlate."],
- ["Cosmologie", "3", "Quel terme désigne un cycle cosmique ?", "Kalpa", "CHIM", "Mantella", "Numidium", "Les kalpas sont des cycles du monde."],
- ["Cosmologie", "3", "Quel nom khajiit est associé à Lorkhan ?", "Lorkhaj", "Alkosh", "Khenarthi", "Magrus", "Lorkhaj figure dans leurs mythes de création."],
- ["Jeux et quêtes", "0", "Quel jeu se déroule principalement en Cyrodiil ?", "Oblivion", "Skyrim", "Morrowind", "Daggerfall", "Il s'agit du quatrième épisode principal."],
- ["Jeux et quêtes", "0", "Quel DLC introduit la Garde de l'Aube ?", "Dawnguard", "Dragonborn", "Hearthfire", "Bloodmoon", "Il oppose la Garde de l'Aube aux vampires de Volkihar."],
- ["Jeux et quêtes", "1", "Qui affronte le Nérévarine ?", "Dagoth Ur", "Miraak", "Mankar Camoran", "Jagar Tharn", "Dagoth Ur est au cœur de Morrowind."],
- ["Jeux et quêtes", "1", "Qui dirige l'Aube mythique ?", "Mankar Camoran", "Martin Septim", "Mannimarco", "Lucien Lachance", "Il dirige un culte de Mehrunes Dagon."],
- ["Jeux et quêtes", "2", "Quels objets Arniel utilise-t-il dans son expérience ?", "Gemme spirituelle déformée et Broyeur", "Wabbajack et Volendrung", "Œil et Bâton de Magnus", "Étoile d'Azura et Rasoir", "Il tente de reproduire la disparition dwemer."],
- ["Jeux et quêtes", "2", "Quel est le paradis de Mankar Camoran ?", "Gaiar Alata", "Quagmire", "Apocrypha", "Ashpit", "Le héros d'Oblivion visite ce paradis."],
- ["Jeux et quêtes", "3", "Quel artefact Jagar Tharn brise-t-il dans Arena ?", "Bâton du Chaos", "Numidium", "Mantella", "Bâton de Magnus", "Le héros doit en retrouver les fragments."],
- ["Jeux et quêtes", "3", "Quelle gemme alimente le Numidium dans Daggerfall ?", "Mantella", "Étoile d'Azura", "Cristal de la Loi", "Pierre de Barenziah", "La Mantella est centrale dans les fins du jeu."],
- ["Skyrim", "0", "Quelle ville abrite Fort-Dragon ?", "Blancherive", "Solitude", "Markarth", "Faillaise", "Le palais domine Blancherive."],
- ["Skyrim", "1", "Qui dirige les Compagnons au début du jeu ?", "Kodlak Blancrin", "Vilkas", "Farkas", "Aela", "Kodlak est leur Héraut."],
- ["Skyrim", "2", "Quel est le nom du frère de Gelebor ?", "Vyrthur", "Neloth", "Savos", "Miraak", "Vyrthur est un archicuré elfe des neiges."],
- ["Skyrim", "4", "Quel prêtre dragon porte un masque de bois permettant d'accéder au sanctuaire de Konahrik ?", "Aucun prêtre identifié", "Morokei", "Nahkriin", "Krosis", "Le masque de bois est un objet distinct, sans propriétaire identifié."],
- ["Skyrim", "4", "Quel dragon ressuscité à Kyne's Grove est combattu avec Delphine ?", "Sahloknir", "Vuljotnaak", "Viinturuth", "Nahagliiv", "Alduin ressuscite Sahloknir devant le héros."],
- ["Divinités", "0", "Qui est le prince de la destruction et du changement ?", "Mehrunes Dagon", "Azura", "Hircine", "Nocturne", "Dagon est notamment associé aux révolutions."],
- ["Divinités", "1", "Quel prince est associé aux cauchemars ?", "Vaermina", "Méridia", "Péryite", "Malacath", "Vaermina règne sur Quagmire."],
- ["Divinités", "2", "Quel prince est associé aux tâches et à l'ordre naturel ?", "Péryite", "Jyggalag", "Namira", "Boéthia", "Péryite est appelé le Maître des tâches."],
- ["Divinités", "4", "Quel prince règne sur les Fosses cendrées, Ashpit ?", "Malacath", "Méphala", "Hircine", "Molag Bal", "Ashpit est le royaume de Malacath."],
- ["Divinités", "4", "Quel nom porte le prince des chemins révélé dans Gold Road ?", "Ithelia", "Méridia", "Azura", "Namira", "Ithelia est associée aux chemins et aux possibilités."],
- ["Histoire", "0", "Quelle race est originaire du Marais noir ?", "Argoniens", "Khajiits", "Bosmers", "Orques", "Le Marais noir est leur terre ancestrale."],
- ["Histoire", "1", "Quel empereur fonda la dynastie Septim ?", "Tiber Septim", "Reman Cyrodiil", "Alessia", "Uriel VII", "Tiber unifia Tamriel à la fin de la Deuxième Ère."],
- ["Histoire", "2", "Qui mena la révolte des esclaves contre les Ayléides ?", "Alessia", "Barenziah", "Potema", "Ayrenn", "Alessia fonda le premier Empire de Cyrodiil."],
- ["Histoire", "4", "Quel Dwemer survécut à la disparition de son peuple ?", "Yagrum Bagarn", "Kagrenac", "Dumac", "Radac Stungnthumz", "Yagrum se trouvait dans un autre plan au moment de la disparition."],
- ["Histoire", "4", "Quel souverain fut assassiné en 2E 430, mettant fin au Potentat akavirois ?", "Savirien-Chorak", "Versidue-Shaie", "Reman III", "Cuhlecain", "Sa mort marque le début de l'Interrègne."],
- ["Cosmologie", "0", "Quel continent est situé à l'est de Tamriel ?", "Akavir", "Yokuda", "Atmora", "Pyandonea", "Akavir est séparé de Tamriel par l'océan."],
- ["Cosmologie", "1", "Quel plan est associé à la magie et aux étoiles ?", "Aetherius", "Nirn", "Akavir", "Atmora", "Les étoiles sont souvent décrites comme des passages vers Aetherius."],
- ["Cosmologie", "2", "Quel nom désigne les esprits ayant fui avec Magnus ?", "Magna-Ge", "Chimers", "Ehlnofey", "Dremora", "Les Magna-Ge sont associés aux étoiles."],
- ["Cosmologie", "4", "Quel nom porte la Tour adamantine ?", "Direnni", "Tour Rouge", "Orichalque", "Cristal-Loi", "La Tour adamantine se trouve sur l'île de Balfiera."],
- ["Cosmologie", "4", "Quel événement temporel est associé à la doctrine des Marukhati ?", "La Cassure du Dragon du Milieu", "La Nuit des Larmes", "La Crise d'Oblivion", "La Grande Guerre", "La Danse des Marukhati est liée à une longue rupture temporelle."],
- ["Jeux et quêtes", "0", "Quel jeu porte le sous-titre Daggerfall ?", "The Elder Scrolls II", "The Elder Scrolls III", "The Elder Scrolls IV", "The Elder Scrolls V", "Daggerfall est le deuxième épisode principal."],
- ["Jeux et quêtes", "1", "Qui est le fils de l'empereur dans Oblivion ?", "Martin Septim", "Jauffre", "Baurus", "Mankar Camoran", "Martin est l'héritier de la dynastie Septim."],
- ["Jeux et quêtes", "2", "Sur quelle île se déroule Bloodmoon ?", "Solstheim", "Balfiera", "Stros M'Kai", "Artaeum", "Bloodmoon est une extension de Morrowind."],
- ["Jeux et quêtes", "4", "Quel est le nom du héros impérial que le joueur incarne dans Redguard ?", "Cyrus", "Nerevar", "Pelinal", "Talos", "Cyrus est un Rougegarde et mercenaire."],
- ["Jeux et quêtes", "4", "Quel prince daedrique envahit la Battlespire ?", "Mehrunes Dagon", "Molag Bal", "Hircine", "Jyggalag", "Les forces de Dagon envahissent cette académie impériale."]]; const app=document.getElementById('app'),levels=['Novice','Adepte','Expert','Légendaire','Divine'];const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let profile={games:0,correct:0,total:0,best:0,xp:0,perfect:0,survival:0,divine:0,by:{}};try{Object.assign(profile,JSON.parse(localStorage.getItem('tamrielV2')||'{}'));profile.best=Math.max(profile.best,Number(localStorage.getItem('tamrielRecord')||0))}catch(e){}let cfg={cat:'Tous',level:'2',range:'mix',mode:'classic',type:'qcm',count:'10'},qs=[],i=0,score=0,streak=0,best=0,history=[],locked=false,timer=null,left=0,active=false;const save=()=>{try{localStorage.setItem('tamrielV2',JSON.stringify(profile))}catch(e){}};const stop=()=>{clearInterval(timer);timer=null};const leave=()=>{if(active&&!confirm('Abandonner cette épreuve ?'))return false;active=false;stop();return true};const options=(arr,val)=>arr.map(([v,t])=>`<option value="${v}" ${v===val?'selected':''}>${t}</option>`).join('');function pool(){return bank.filter(q=>(cfg.cat==='Tous'||q[0]===cfg.cat)&&(cfg.range==='pure'?+q[1]===+cfg.level:+q[1]<=+cfg.level))}function home(){if(!leave())return;app.innerHTML=`<div class="grid"><div class="stat"><b>${bank.length}</b>Questions</div><div class="stat"><b>${profile.xp}</b>XP</div></div><div class="panel"><b>🪙 ${profile.coins} Septims</b></div><div class="panel"><h2>Configurer une épreuve</h2><label>Domaine</label><select id="cat">${options(['Tous',...new Set(bank.map(q=>q[0]))].map(x=>[x,x]),cfg.cat)}</select><label>Difficulté</label><select id="level">${options(levels.map((x,j)=>[String(j),x]),cfg.level)}</select><label>Sélection</label><select id="range">${options([['mix','Progressive'],['pure','Difficulté pure']],cfg.range)}</select><label>Mode</label><select id="mode">${options([['classic','Classique'],['survival','Survie : une erreur élimine'],['timed','Chrono : 20 secondes par question']],cfg.mode)}</select><label>Réponses</label><select id="type">${options([['qcm','QCM'],['free','Réponse libre'],['mixed','Alternance']],cfg.type)}</select><label>Nombre de questions</label><select id="count">${options([5,10,20,40,100].map(n=>[String(n),n===100?'Toutes':n]),cfg.count)}</select><p id="available"></p><button class="primary" onclick="start()">ENTRER DANS LES ARCHIVES</button></div>`;for(let k in cfg)document.getElementById(k).onchange=e=>{cfg[k]=e.target.value;available()};available()}function available(){document.getElementById('available').textContent=pool().length+' questions disponibles · '+Math.min(+cfg.count,pool().length)+' dans cette partie'}function start(){qs=shuffle(pool()).slice(0,+cfg.count);if(!qs.length)return;i=score=streak=best=0;history=[];active=true;quiz()}function quiz(){stop();locked=false;let q=qs[i],free=cfg.type==='free'||cfg.type==='mixed'&&i%2===1;app.innerHTML=`<div class="panel"><small>Question ${i+1}/${qs.length} · Score ${score} · Série ${streak}</small><progress value="${i}" max="${qs.length}"></progress><p><small>${q[0]} · ${levels[+q[1]]}</small> <b id="clock"></b></p><h2>${q[2]}</h2><div id="answers"></div><div id="feedback"></div></div>`;let a=document.getElementById('answers');if(free){a.innerHTML='<form id="free"><input id="response" placeholder="Ta réponse" autocomplete="off" required><button class="primary">Valider</button></form>';document.getElementById('free').onsubmit=e=>{e.preventDefault();answer(document.getElementById('response').value)}}else shuffle(q.slice(3,7)).forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>answer(x);a.append(b)});if(cfg.mode==='timed'){left=20;let c=document.getElementById('clock');c.textContent=left+' s';timer=setInterval(()=>{c.textContent=--left+' s';if(left<=0)answer('')},1000)}}const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]/g,'');function answer(a){if(locked)return;locked=true;stop();let q=qs[i],ok=!!a&&norm(a)===norm(q[3]);if(ok){profile.coins+=rewards[+q[1]];save();score++;streak++;best=Math.max(best,streak)}else streak=0;history.push({q,a,ok});document.querySelectorAll('#answers button,#answers input').forEach(b=>{b.disabled=true;if(b.textContent===q[3])b.classList.add('good');else if(b.textContent===a)b.classList.add('bad')});let f=document.getElementById('feedback');f.innerHTML=`<h3>${ok?'✓ Bonne réponse · +'+rewards[+q[1]]+' Septims':'✗ '+(a?'Réponse incorrecte':'Temps écoulé')}</h3><p>Réponse : <b>${q[3]}</b></p><p>${q[7]}</p><button class="primary" onclick="next()">${i+1===qs.length||cfg.mode==='survival'&&!ok?'Résultats':'Continuer'}</button>`;if(!ok&&a&&(cfg.type==='free'||cfg.type==='mixed'&&i%2===1)){let b=document.createElement('button');b.textContent='Ma réponse était équivalente (auto-correction)';b.onclick=()=>{history.at(-1).ok=true;score++;streak=0;f.querySelector('h3').textContent='✓ Réponse auto-validée';b.remove()};f.append(b)}}function next(){if(!locked||!active)return;if(++i>=qs.length||cfg.mode==='survival'&&!history.at(-1).ok)finish();else quiz()}function finish(){active=false;stop();let pct=Math.round(score/history.length*100);profile.games++;profile.correct+=score;profile.total+=history.length;profile.best=Math.max(profile.best,pct);profile.xp+=history.reduce((s,h)=>s+(h.ok?10*(1+Number(h.q[1])):0),0);if(pct===100&&history.length>=5)profile.perfect++;if(cfg.mode==='survival')profile.survival=Math.max(profile.survival,score);profile.divine+=history.filter(h=>h.ok&&+h.q[1]===4).length;for(let h of history){let v=profile.by[h.q[0]]??={c:0,t:0};v.t++;v.c+=Number(h.ok)}recordRun(pct);save();app.innerHTML=`<div class="panel"><h2>Épreuve terminée</h2><div class="stat"><b>${pct}%</b>${score}/${history.length} bonnes réponses</div><p>Meilleure série : ${best} · XP total : ${profile.xp}</p><button class="primary" onclick="home()">Nouvelle épreuve</button></div><h2>Rapport</h2>`;for(let h of history){let d=document.createElement('div');d.className='panel';let title=document.createElement('b');title.textContent=(h.ok?'✓ ':'✗ ')+h.q[2];let p=document.createElement('p');p.textContent='Ta réponse : '+(h.a||'—')+' · Solution : '+h.q[3];d.append(title,p,document.createTextNode(h.q[7]));app.append(d)}}function oldStats(){if(!leave())return;let rank=profile.xp>=3000?'Maître des archives':profile.xp>=1000?'Prêtre de la Phalène':profile.xp>=300?'Érudit':'Voyageur';let achievements=[['Premier pas',profile.games>=1],['Sans faute',profile.perfect>=1],['Survivant',profile.survival>=5],['Savoir divin',profile.divine>=5],['Cent réponses',profile.correct>=100],['Maître des archives',profile.xp>=3000]];app.innerHTML=`<div class="panel"><h2>${rank}</h2><div class="grid">${[['XP',profile.xp],['Parties',profile.games],['Record',profile.best+'%'],['Précision',profile.total?Math.round(profile.correct/profile.total*100)+'%':'—']].map(([k,v])=>`<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div></div><h2>Succès</h2>${achievements.map(([n,v])=>`<div class="panel">${v?'🏆':'🔒'} ${n}</div>`).join('')}<h2>Maîtrise par domaine</h2>${Object.entries(profile.by).map(([k,v])=>`<p>${k} · ${v.c}/${v.t}<progress value="${v.c}" max="${v.t}"></progress></p>`).join('')||'<p>Termine une épreuve pour commencer.</p>'}<small>Progression enregistrée sur ce navigateur.</small>`}
+const bank=[
+ [
+  "Skyrim",
+  "0",
+  "Quel dragon attaque Helgen ?",
+  "Alduin",
+  "Odahviing",
+  "Paarthurnax",
+  "Durnehviir",
+  "Alduin interrompt l'exécution du héros."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Qui dirige les Sombrages ?",
+  "Ulfric",
+  "Tullius",
+  "Balgruuf",
+  "Arngeir",
+  "Ulfric dirige la rébellion depuis Vendeaume."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel dragon est capturé à Fort-Dragon ?",
+  "Odahviing",
+  "Alduin",
+  "Sahloknir",
+  "Mirmulnir",
+  "Il transporte ensuite le héros à Skuldafn."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Qui dirige les Grises-Barbes ?",
+  "Paarthurnax",
+  "Miraak",
+  "Delphine",
+  "Esbern",
+  "Paarthurnax est leur maître."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Qui fonda la Voie de la Voix ?",
+  "Jurgen Parlevent",
+  "Ysgramor",
+  "Olaf",
+  "Tiber Septim",
+  "Jurgen développa cette philosophie après une défaite nordique."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel dragon est lié au Cairn de l'Âme ?",
+  "Durnehviir",
+  "Sahrotaar",
+  "Vulthuryol",
+  "Krosulhah",
+  "Son pacte avec les Maîtres Idéaux le lie au Cairn."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel dragon apparaît à Griffenoire ?",
+  "Vulthuryol",
+  "Sahrotaar",
+  "Relonikiv",
+  "Kruziikrel",
+  "Un cri sur le globe lumineux le fait apparaître."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel dragon Miraak chevauche-t-il à Apocrypha ?",
+  "Sahrotaar",
+  "Odahviing",
+  "Paarthurnax",
+  "Durnehviir",
+  "Sahrotaar peut être soumis par le cri Asservissement."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Qui règne sur la folie ?",
+  "Sheogorath",
+  "Molag Bal",
+  "Hircine",
+  "Azura",
+  "Sheogorath règne sur les Îles Trémensides."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Qui est le dieu dragon du temps ?",
+  "Akatosh",
+  "Arkay",
+  "Julianos",
+  "Stendarr",
+  "Akatosh est associé au temps."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Qui règne sur Apocrypha ?",
+  "Hermaeus Mora",
+  "Péryite",
+  "Malacath",
+  "Hircine",
+  "Apocrypha contient un immense savoir."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Qui est associé à l'origine du vampirisme ?",
+  "Molag Bal",
+  "Nocturne",
+  "Méridia",
+  "Azura",
+  "Molag Bal est le prince de la domination."
+ ],
+ [
+  "Divinités",
+  "2",
+  "Quel prince est associé à la transformation de Trinimac ?",
+  "Malacath",
+  "Jyggalag",
+  "Namira",
+  "Péryite",
+  "Les récits orques associent Malacath à Trinimac."
+ ],
+ [
+  "Divinités",
+  "2",
+  "Qui règne sur les Champs de chasse ?",
+  "Hircine",
+  "Méphala",
+  "Azura",
+  "Vaermina",
+  "Hircine est le prince de la chasse."
+ ],
+ [
+  "Divinités",
+  "3",
+  "Quel prince incarne l'ordre ?",
+  "Jyggalag",
+  "Ithelia",
+  "Malacath",
+  "Péryite",
+  "Jyggalag fut maudit sous la forme de Sheogorath."
+ ],
+ [
+  "Divinités",
+  "3",
+  "Quel prince est associé aux Énergies infinies ?",
+  "Méridia",
+  "Azura",
+  "Nocturne",
+  "Namira",
+  "Méridia est liée à l'énergie vitale."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quel peuple construisait des automates souterrains ?",
+  "Dwemers",
+  "Falmers",
+  "Bosmers",
+  "Ayléides",
+  "Les Dwemers maîtrisaient des techniques avancées."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quel continent est associé aux ancêtres des Nordiques ?",
+  "Atmora",
+  "Akavir",
+  "Yokuda",
+  "Pyandonea",
+  "Les migrations nordiques sont liées à Atmora."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Quel traité termine la Grande Guerre ?",
+  "Concordat de l'Or blanc",
+  "Pacte de Cœurébène",
+  "Armistice de Morrowind",
+  "Traité de Stros M'Kai",
+  "Il est signé en 4E 175."
+ ],
+ [
+  "Histoire",
+  "1",
+  "De quel peuple descendent les Dunmers ?",
+  "Chimers",
+  "Maormers",
+  "Falmers",
+  "Bosmers",
+  "Leur transformation est attribuée à Azura."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Quel architecte tonal est lié à la disparition dwemer ?",
+  "Kagrenac",
+  "Dumac",
+  "Nerevar",
+  "Vivec",
+  "Ses expériences sur le Cœur sont liées à cette disparition mystérieuse."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Quel empereur est assassiné dans Skyrim ?",
+  "Titus Mede II",
+  "Uriel Septim VII",
+  "Reman III",
+  "Pelagius III",
+  "La Confrérie noire mène cette intrigue."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel événement est appelé Miracle de la Paix ?",
+  "Déformation de l'Ouest",
+  "Nuit des Larmes",
+  "Crise d'Oblivion",
+  "Guerre du Premier Conseil",
+  "Les fins de Daggerfall deviennent compatibles."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel territoire est associé aux Maormers ?",
+  "Pyandonea",
+  "Thras",
+  "Roscrea",
+  "Yokuda",
+  "Pyandonea est le domaine des Elfes des mers."
+ ],
+ [
+  "Cosmologie",
+  "0",
+  "Sur quel monde se trouve Tamriel ?",
+  "Nirn",
+  "Aetherius",
+  "Oblivion",
+  "Akavir",
+  "Tamriel est un continent de Nirn."
+ ],
+ [
+  "Cosmologie",
+  "0",
+  "Où se trouvent les royaumes daedriques ?",
+  "Oblivion",
+  "Nirn",
+  "Mundus",
+  "Atmora",
+  "Oblivion comprend de nombreux plans."
+ ],
+ [
+  "Cosmologie",
+  "1",
+  "Qui est associé à la conception du monde mortel ?",
+  "Lorkhan",
+  "Arkay",
+  "Magnus",
+  "Sithis",
+  "Lorkhan est central dans les mythes de création."
+ ],
+ [
+  "Cosmologie",
+  "1",
+  "Qui aurait créé le soleil en quittant Mundus ?",
+  "Magnus",
+  "Akatosh",
+  "Trinimac",
+  "Arkay",
+  "Sa fuite aurait ouvert un passage vers Aetherius."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Qu'est-ce qu'une Cassure du Dragon ?",
+  "Rupture de la linéarité temporelle",
+  "Mort d'un dragon",
+  "Destruction de Nirn",
+  "Guerre daedrique",
+  "Des événements contradictoires peuvent coexister."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel terme désigne un cycle cosmique ?",
+  "Kalpa",
+  "CHIM",
+  "Mantella",
+  "Numidium",
+  "Les kalpas sont des cycles du monde."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel nom khajiit est associé à Lorkhan ?",
+  "Lorkhaj",
+  "Alkosh",
+  "Khenarthi",
+  "Magrus",
+  "Lorkhaj figure dans leurs mythes de création."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel jeu se déroule principalement en Cyrodiil ?",
+  "Oblivion",
+  "Skyrim",
+  "Morrowind",
+  "Daggerfall",
+  "Il s'agit du quatrième épisode principal."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel DLC introduit la Garde de l'Aube ?",
+  "Dawnguard",
+  "Dragonborn",
+  "Hearthfire",
+  "Bloodmoon",
+  "Il oppose la Garde de l'Aube aux vampires de Volkihar."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Qui affronte le Nérévarine ?",
+  "Dagoth Ur",
+  "Miraak",
+  "Mankar Camoran",
+  "Jagar Tharn",
+  "Dagoth Ur est au cœur de Morrowind."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Qui dirige l'Aube mythique ?",
+  "Mankar Camoran",
+  "Martin Septim",
+  "Mannimarco",
+  "Lucien Lachance",
+  "Il dirige un culte de Mehrunes Dagon."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quels objets Arniel utilise-t-il dans son expérience ?",
+  "Gemme spirituelle déformée et Broyeur",
+  "Wabbajack et Volendrung",
+  "Œil et Bâton de Magnus",
+  "Étoile d'Azura et Rasoir",
+  "Il tente de reproduire la disparition dwemer."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel est le paradis de Mankar Camoran ?",
+  "Gaiar Alata",
+  "Quagmire",
+  "Apocrypha",
+  "Ashpit",
+  "Le héros d'Oblivion visite ce paradis."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel artefact Jagar Tharn brise-t-il dans Arena ?",
+  "Bâton du Chaos",
+  "Numidium",
+  "Mantella",
+  "Bâton de Magnus",
+  "Le héros doit en retrouver les fragments."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quelle gemme alimente le Numidium dans Daggerfall ?",
+  "Mantella",
+  "Étoile d'Azura",
+  "Cristal de la Loi",
+  "Pierre de Barenziah",
+  "La Mantella est centrale dans les fins du jeu."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Quelle ville abrite Fort-Dragon ?",
+  "Blancherive",
+  "Solitude",
+  "Markarth",
+  "Faillaise",
+  "Le palais domine Blancherive."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Qui dirige les Compagnons au début du jeu ?",
+  "Kodlak Blancrin",
+  "Vilkas",
+  "Farkas",
+  "Aela",
+  "Kodlak est leur Héraut."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel est le nom du frère de Gelebor ?",
+  "Vyrthur",
+  "Neloth",
+  "Savos",
+  "Miraak",
+  "Vyrthur est un archicuré elfe des neiges."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel prêtre dragon porte un masque de bois permettant d'accéder au sanctuaire de Konahrik ?",
+  "Aucun prêtre identifié",
+  "Morokei",
+  "Nahkriin",
+  "Krosis",
+  "Le masque de bois est un objet distinct, sans propriétaire identifié."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel dragon ressuscité à Kyne's Grove est combattu avec Delphine ?",
+  "Sahloknir",
+  "Vuljotnaak",
+  "Viinturuth",
+  "Nahagliiv",
+  "Alduin ressuscite Sahloknir devant le héros."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Qui est le prince de la destruction et du changement ?",
+  "Mehrunes Dagon",
+  "Azura",
+  "Hircine",
+  "Nocturne",
+  "Dagon est notamment associé aux révolutions."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince est associé aux cauchemars ?",
+  "Vaermina",
+  "Méridia",
+  "Péryite",
+  "Malacath",
+  "Vaermina règne sur Quagmire."
+ ],
+ [
+  "Divinités",
+  "2",
+  "Quel prince est associé aux tâches et à l'ordre naturel ?",
+  "Péryite",
+  "Jyggalag",
+  "Namira",
+  "Boéthia",
+  "Péryite est appelé le Maître des tâches."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel prince règne sur les Fosses cendrées, Ashpit ?",
+  "Malacath",
+  "Méphala",
+  "Hircine",
+  "Molag Bal",
+  "Ashpit est le royaume de Malacath."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom porte le prince des chemins révélé dans Gold Road ?",
+  "Ithelia",
+  "Méridia",
+  "Azura",
+  "Namira",
+  "Ithelia est associée aux chemins et aux possibilités."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle race est originaire du Marais noir ?",
+  "Argoniens",
+  "Khajiits",
+  "Bosmers",
+  "Orques",
+  "Le Marais noir est leur terre ancestrale."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Quel empereur fonda la dynastie Septim ?",
+  "Tiber Septim",
+  "Reman Cyrodiil",
+  "Alessia",
+  "Uriel VII",
+  "Tiber unifia Tamriel à la fin de la Deuxième Ère."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Qui mena la révolte des esclaves contre les Ayléides ?",
+  "Alessia",
+  "Barenziah",
+  "Potema",
+  "Ayrenn",
+  "Alessia fonda le premier Empire de Cyrodiil."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel Dwemer survécut à la disparition de son peuple ?",
+  "Yagrum Bagarn",
+  "Kagrenac",
+  "Dumac",
+  "Radac Stungnthumz",
+  "Yagrum se trouvait dans un autre plan au moment de la disparition."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel souverain fut assassiné en 2E 430, mettant fin au Potentat akavirois ?",
+  "Savirien-Chorak",
+  "Versidue-Shaie",
+  "Reman III",
+  "Cuhlecain",
+  "Sa mort marque le début de l'Interrègne."
+ ],
+ [
+  "Cosmologie",
+  "0",
+  "Quel continent est situé à l'est de Tamriel ?",
+  "Akavir",
+  "Yokuda",
+  "Atmora",
+  "Pyandonea",
+  "Akavir est séparé de Tamriel par l'océan."
+ ],
+ [
+  "Cosmologie",
+  "1",
+  "Quel plan est associé à la magie et aux étoiles ?",
+  "Aetherius",
+  "Nirn",
+  "Akavir",
+  "Atmora",
+  "Les étoiles sont souvent décrites comme des passages vers Aetherius."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel nom désigne les esprits ayant fui avec Magnus ?",
+  "Magna-Ge",
+  "Chimers",
+  "Ehlnofey",
+  "Dremora",
+  "Les Magna-Ge sont associés aux étoiles."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel nom porte la Tour adamantine ?",
+  "Direnni",
+  "Tour Rouge",
+  "Orichalque",
+  "Cristal-Loi",
+  "La Tour adamantine se trouve sur l'île de Balfiera."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel événement temporel est associé à la doctrine des Marukhati ?",
+  "La Cassure du Dragon du Milieu",
+  "La Nuit des Larmes",
+  "La Crise d'Oblivion",
+  "La Grande Guerre",
+  "La Danse des Marukhati est liée à une longue rupture temporelle."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel jeu porte le sous-titre Daggerfall ?",
+  "The Elder Scrolls II",
+  "The Elder Scrolls III",
+  "The Elder Scrolls IV",
+  "The Elder Scrolls V",
+  "Daggerfall est le deuxième épisode principal."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Qui est le fils de l'empereur dans Oblivion ?",
+  "Martin Septim",
+  "Jauffre",
+  "Baurus",
+  "Mankar Camoran",
+  "Martin est l'héritier de la dynastie Septim."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Sur quelle île se déroule Bloodmoon ?",
+  "Solstheim",
+  "Balfiera",
+  "Stros M'Kai",
+  "Artaeum",
+  "Bloodmoon est une extension de Morrowind."
+ ],
+ [
+  "Jeux et quêtes",
+  "4",
+  "Quel est le nom du héros rougegarde que le joueur incarne dans Redguard ?",
+  "Cyrus",
+  "Nerevar",
+  "Pelinal",
+  "Talos",
+  "Cyrus est un Rougegarde et mercenaire."
+ ],
+ [
+  "Jeux et quêtes",
+  "4",
+  "Quel prince daedrique envahit la Battlespire ?",
+  "Mehrunes Dagon",
+  "Molag Bal",
+  "Hircine",
+  "Jyggalag",
+  "Les forces de Dagon envahissent cette académie impériale."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve Fort-Dragon ?",
+  "Blancherive",
+  "Faillaise",
+  "Solitude",
+  "Vendeaume",
+  "Blancherive correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve le Palais Bleu ?",
+  "Solitude",
+  "Faillaise",
+  "Vendeaume",
+  "Blancherive",
+  "Solitude correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve le Palais des Rois ?",
+  "Vendeaume",
+  "Blancherive",
+  "Faillaise",
+  "Solitude",
+  "Vendeaume correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve le temple de Mara ?",
+  "Faillaise",
+  "Vendeaume",
+  "Blancherive",
+  "Solitude",
+  "Faillaise correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve le Jorrvaskr ?",
+  "Blancherive",
+  "Solitude",
+  "Faillaise",
+  "Vendeaume",
+  "Blancherive correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve le quartier Gris ?",
+  "Vendeaume",
+  "Blancherive",
+  "Faillaise",
+  "Solitude",
+  "Vendeaume correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Dans quelle ville se trouve la demeure de Maven Roncenoir ?",
+  "Faillaise",
+  "Vendeaume",
+  "Blancherive",
+  "Solitude",
+  "Faillaise correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : jarl de Blancherive au début du jeu ?",
+  "Balgruuf",
+  "Savos Aren",
+  "Valerica",
+  "Cicéron",
+  "Balgruuf correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : jarl de Solitude au début du jeu ?",
+  "Elisif",
+  "Mercer Frey",
+  "Eorlund Grisetoison",
+  "Balgruuf",
+  "Elisif correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : général de la Légion en Bordeciel ?",
+  "Tullius",
+  "Eorlund Grisetoison",
+  "Madanach",
+  "Kodlak",
+  "Tullius correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : chef des Compagnons au début du jeu ?",
+  "Kodlak",
+  "Delphine",
+  "Harkon",
+  "Isran",
+  "Kodlak correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : archimage de Fortdhiver au début du jeu ?",
+  "Savos Aren",
+  "Mercer Frey",
+  "Tullius",
+  "Kodlak",
+  "Savos Aren correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : chef de la guilde des voleurs au début du jeu ?",
+  "Mercer Frey",
+  "Eorlund Grisetoison",
+  "Isran",
+  "Elisif",
+  "Mercer Frey correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : chef de la Garde de l’Aube ?",
+  "Isran",
+  "Elisif",
+  "Harkon",
+  "Madanach",
+  "Isran correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : père de Serana ?",
+  "Harkon",
+  "Mercer Frey",
+  "Madanach",
+  "Cicéron",
+  "Harkon correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : mère de Serana ?",
+  "Valerica",
+  "Savos Aren",
+  "Eorlund Grisetoison",
+  "Balgruuf",
+  "Valerica correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : chef du sanctuaire de la Confrérie noire de Falkreath ?",
+  "Astrid",
+  "Delphine",
+  "Harkon",
+  "Valerica",
+  "Astrid correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage est le Gardien de la Mère de la Nuit dans Skyrim ?",
+  "Cicéron",
+  "Elisif",
+  "Isran",
+  "Madanach",
+  "Cicéron correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : ancien membre des Lames vivant à Faillaise ?",
+  "Esbern",
+  "Valerica",
+  "Savos Aren",
+  "Cicéron",
+  "Esbern correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : aubergiste de Rivebois et membre des Lames ?",
+  "Delphine",
+  "Astrid",
+  "Mercer Frey",
+  "Madanach",
+  "Delphine correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : forgeron de la Forgeciel ?",
+  "Eorlund Grisetoison",
+  "Kodlak",
+  "Esbern",
+  "Elisif",
+  "Eorlund Grisetoison correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel personnage correspond à cette description : chef des Parjures emprisonné à Cidhna ?",
+  "Madanach",
+  "Balgruuf",
+  "Cicéron",
+  "Kodlak",
+  "Madanach correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la rencontre avec le dragon squelette durant la quête du bâton de Magnus ?",
+  "Labyrinthien",
+  "Temple de Havreciel",
+  "Cidhna",
+  "Crypte de Sombreval",
+  "Labyrinthien correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la résidence du chef des Telvanni sur Solstheim ?",
+  "Tel Mithryn",
+  "Cidhna",
+  "Sovngarde",
+  "Temple de Havreciel",
+  "Tel Mithryn correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la prison de la mine d’argent de Markarth ?",
+  "Cidhna",
+  "Château Volkihar",
+  "Gorge du Monde",
+  "Aubétoile",
+  "Cidhna correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à le refuge de la Mère de la Nuit après la destruction du sanctuaire de Falkreath ?",
+  "Aubétoile",
+  "Gorge du Monde",
+  "Morthal",
+  "Crypte de Sombreval",
+  "Aubétoile correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la première rencontre avec Serana ?",
+  "Crypte de Sombreval",
+  "Temple de Havreciel",
+  "Tel Mithryn",
+  "Cidhna",
+  "Crypte de Sombreval correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à le sanctuaire des Lames réactivé par le héros ?",
+  "Temple de Havreciel",
+  "Solstheim",
+  "Aubétoile",
+  "Cidhna",
+  "Temple de Havreciel correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la résidence de Paarthurnax ?",
+  "Gorge du Monde",
+  "Château Volkihar",
+  "Sovngarde",
+  "Crypte de Sombreval",
+  "Gorge du Monde correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la rencontre avec les héros nordiques morts ?",
+  "Sovngarde",
+  "Solstheim",
+  "Aubétoile",
+  "Temple de Havreciel",
+  "Sovngarde correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la demeure de la famille de Harkon ?",
+  "Château Volkihar",
+  "Labyrinthien",
+  "Aubétoile",
+  "Morthal",
+  "Château Volkihar correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à le village des Skaals ?",
+  "Solstheim",
+  "Temple de Havreciel",
+  "Gorge du Monde",
+  "Crypte de Sombreval",
+  "Solstheim correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la capitale de la châtellenie du Clos ?",
+  "Morthal",
+  "Tel Mithryn",
+  "Aubétoile",
+  "Temple de Havreciel",
+  "Morthal correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel lieu est associé à la capitale de la châtellenie du Pale ?",
+  "Aubétoile",
+  "Crypte de Sombreval",
+  "Château Volkihar",
+  "Sovngarde",
+  "Aubétoile correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à l’amour et la compassion ?",
+  "Mara",
+  "Arkay",
+  "Zénithar",
+  "Julianos",
+  "Mara correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à la beauté et les arts ?",
+  "Dibella",
+  "Stendarr",
+  "Julianos",
+  "Arkay",
+  "Dibella correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à la sagesse et la logique ?",
+  "Julianos",
+  "Arkay",
+  "Kynareth",
+  "Talos",
+  "Julianos correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à la justice et la miséricorde ?",
+  "Stendarr",
+  "Julianos",
+  "Arkay",
+  "Kynareth",
+  "Stendarr correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à le commerce et le travail ?",
+  "Zénithar",
+  "Stendarr",
+  "Kynareth",
+  "Talos",
+  "Zénithar correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à la nature et le ciel ?",
+  "Kynareth",
+  "Julianos",
+  "Dibella",
+  "Arkay",
+  "Kynareth correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à le cycle de la vie et de la mort ?",
+  "Arkay",
+  "Zénithar",
+  "Stendarr",
+  "Mara",
+  "Arkay correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel Divin est principalement associé à la divinité de Tiber Septim ?",
+  "Talos",
+  "Arkay",
+  "Mara",
+  "Kynareth",
+  "Talos correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à la destruction et la révolution ?",
+  "Mehrunes Dagon",
+  "Péryite",
+  "Boéthia",
+  "Azura",
+  "Mehrunes Dagon correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les cauchemars ?",
+  "Vaermina",
+  "Boéthia",
+  "Nocturne",
+  "Azura",
+  "Vaermina correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les ombres et la nuit ?",
+  "Nocturne",
+  "Azura",
+  "Namira",
+  "Sanghin",
+  "Nocturne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les pestes et l’ordre naturel ?",
+  "Péryite",
+  "Clavicus Vile",
+  "Mehrunes Dagon",
+  "Vaermina",
+  "Péryite correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les complots et les secrets tissés ?",
+  "Méphala",
+  "Clavicus Vile",
+  "Sanghin",
+  "Malacath",
+  "Méphala correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les plaisirs et les excès ?",
+  "Sanghin",
+  "Vaermina",
+  "Méphala",
+  "Azura",
+  "Sanghin correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les exclus et le serment orque ?",
+  "Malacath",
+  "Nocturne",
+  "Namira",
+  "Mehrunes Dagon",
+  "Malacath correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à l’aube et le crépuscule ?",
+  "Azura",
+  "Méphala",
+  "Clavicus Vile",
+  "Nocturne",
+  "Azura correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à la répulsion et les ténèbres anciennes ?",
+  "Namira",
+  "Clavicus Vile",
+  "Vaermina",
+  "Méphala",
+  "Namira correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à les marchés et les souhaits piégés ?",
+  "Clavicus Vile",
+  "Namira",
+  "Péryite",
+  "Nocturne",
+  "Clavicus Vile correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince daedrique est associé à la trahison et les épreuves de force ?",
+  "Boéthia",
+  "Sanghin",
+  "Nocturne",
+  "Mehrunes Dagon",
+  "Boéthia correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : l’Étoile d’Azura ?",
+  "Azura",
+  "Namira",
+  "Hermaeus Mora",
+  "Méphala",
+  "Azura correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Wabbajack ?",
+  "Sheogorath",
+  "Azura",
+  "Sanghin",
+  "Hermaeus Mora",
+  "Sheogorath correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : la Rose de Sanghin ?",
+  "Sanghin",
+  "Hircine",
+  "Méridia",
+  "Boéthia",
+  "Sanghin correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Volendrung ?",
+  "Malacath",
+  "Mehrunes Dagon",
+  "Molag Bal",
+  "Azura",
+  "Malacath correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : la Masse de Molag Bal ?",
+  "Molag Bal",
+  "Malacath",
+  "Namira",
+  "Sheogorath",
+  "Molag Bal correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Rasoir de Mehrunes ?",
+  "Mehrunes Dagon",
+  "Sheogorath",
+  "Vaermina",
+  "Méphala",
+  "Mehrunes Dagon correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : l’Oghma Infinium ?",
+  "Hermaeus Mora",
+  "Méridia",
+  "Sheogorath",
+  "Boéthia",
+  "Hermaeus Mora correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : la Clé squelette ?",
+  "Nocturne",
+  "Clavicus Vile",
+  "Boéthia",
+  "Sanghin",
+  "Nocturne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : la Lame d’ébonite ?",
+  "Méphala",
+  "Sanghin",
+  "Péryite",
+  "Nocturne",
+  "Méphala correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Masque de Clavicus Vile ?",
+  "Clavicus Vile",
+  "Méphala",
+  "Sanghin",
+  "Molag Bal",
+  "Clavicus Vile correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : l’Anneau de Namira ?",
+  "Namira",
+  "Méphala",
+  "Méridia",
+  "Clavicus Vile",
+  "Namira correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Brise-Sort ?",
+  "Péryite",
+  "Hermaeus Mora",
+  "Malacath",
+  "Méphala",
+  "Péryite correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : le Crâne de corruption ?",
+  "Vaermina",
+  "Boéthia",
+  "Péryite",
+  "Méridia",
+  "Vaermina correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : la Cotte d’ébonite ?",
+  "Boéthia",
+  "Malacath",
+  "Péryite",
+  "Molag Bal",
+  "Boéthia correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : Brise-Aube ?",
+  "Méridia",
+  "Hermaeus Mora",
+  "Namira",
+  "Boéthia",
+  "Méridia correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "2",
+  "À quel prince appartient traditionnellement cet artefact : l’Anneau d’Hircine ?",
+  "Hircine",
+  "Mehrunes Dagon",
+  "Nocturne",
+  "Méphala",
+  "Hircine correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Nordiques ?",
+  "Bordeciel",
+  "Cyrodiil",
+  "Morrowind",
+  "Val-Boisé",
+  "Bordeciel correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Dunmers ?",
+  "Morrowind",
+  "Marais Noir",
+  "Bordeciel",
+  "Archipel de l’Automne",
+  "Morrowind correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Bosmers ?",
+  "Val-Boisé",
+  "Bordeciel",
+  "Elsweyr",
+  "Hauteroche",
+  "Val-Boisé correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Altmers ?",
+  "Archipel de l’Automne",
+  "Marais Noir",
+  "Elsweyr",
+  "Morrowind",
+  "Archipel de l’Automne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Argoniens ?",
+  "Marais Noir",
+  "Bordeciel",
+  "Cyrodiil",
+  "Martelfell",
+  "Marais Noir correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Khajiits ?",
+  "Elsweyr",
+  "Bordeciel",
+  "Morrowind",
+  "Cyrodiil",
+  "Elsweyr correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Rougegardes ?",
+  "Martelfell",
+  "Bordeciel",
+  "Hauteroche",
+  "Val-Boisé",
+  "Martelfell correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Brétons ?",
+  "Hauteroche",
+  "Morrowind",
+  "Marais Noir",
+  "Cyrodiil",
+  "Hauteroche correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est la patrie traditionnelle de ce peuple : Impériaux ?",
+  "Cyrodiil",
+  "Marais Noir",
+  "Elsweyr",
+  "Archipel de l’Automne",
+  "Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Balmora ?",
+  "Morrowind",
+  "Martelfell",
+  "Val-Boisé",
+  "Marais Noir",
+  "Morrowind correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Ald’ruhn ?",
+  "Morrowind",
+  "Archipel de l’Automne",
+  "Val-Boisé",
+  "Marais Noir",
+  "Morrowind correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Sadrith Mora ?",
+  "Morrowind",
+  "Elsweyr",
+  "Martelfell",
+  "Marais Noir",
+  "Morrowind correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Anvil ?",
+  "Cyrodiil",
+  "Marais Noir",
+  "Elsweyr",
+  "Martelfell",
+  "Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Bravil ?",
+  "Cyrodiil",
+  "Morrowind",
+  "Marais Noir",
+  "Elsweyr",
+  "Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Leyawiin ?",
+  "Cyrodiil",
+  "Hauteroche",
+  "Elsweyr",
+  "Archipel de l’Automne",
+  "Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Sentinelle ?",
+  "Martelfell",
+  "Elsweyr",
+  "Archipel de l’Automne",
+  "Morrowind",
+  "Martelfell correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Daguefilante ?",
+  "Hauteroche",
+  "Archipel de l’Automne",
+  "Marais Noir",
+  "Morrowind",
+  "Hauteroche correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Dune ?",
+  "Elsweyr",
+  "Morrowind",
+  "Hauteroche",
+  "Martelfell",
+  "Elsweyr correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Falinesti ?",
+  "Val-Boisé",
+  "Marais Noir",
+  "Morrowind",
+  "Cyrodiil",
+  "Val-Boisé correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Alinor ?",
+  "Archipel de l’Automne",
+  "Cyrodiil",
+  "Marais Noir",
+  "Elsweyr",
+  "Archipel de l’Automne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Lilmoth ?",
+  "Marais Noir",
+  "Hauteroche",
+  "Cyrodiil",
+  "Archipel de l’Automne",
+  "Marais Noir correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Dans quelle province se trouve cette ville : Rimmen ?",
+  "Elsweyr",
+  "Cyrodiil",
+  "Martelfell",
+  "Hauteroche",
+  "Elsweyr correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la chute de la dynastie Septim ?",
+  "Oblivion",
+  "Daggerfall",
+  "Skyrim",
+  "Bloodmoon",
+  "Oblivion correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la prophétie du Nérévarine ?",
+  "Morrowind",
+  "Tribunal",
+  "Skyrim",
+  "Oblivion",
+  "Morrowind correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la guerre civile entre Sombrages et Empire ?",
+  "Skyrim",
+  "The Elder Scrolls Online",
+  "Tribunal",
+  "Oblivion",
+  "Skyrim correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la lutte contre Jagar Tharn ?",
+  "Arena",
+  "Morrowind",
+  "Daggerfall",
+  "Skyrim",
+  "Arena correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la recherche de la lettre de l’empereur à la reine de Daggerfall ?",
+  "Daggerfall",
+  "Shivering Isles",
+  "Bloodmoon",
+  "Redguard",
+  "Daggerfall correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la lutte contre Miraak ?",
+  "Dragonborn",
+  "Arena",
+  "Shivering Isles",
+  "Oblivion",
+  "Dragonborn correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la prophétie de la Tyrannie du Soleil ?",
+  "Dawnguard",
+  "Skyrim",
+  "Shivering Isles",
+  "Oblivion",
+  "Dawnguard correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la Marche Grise ?",
+  "Shivering Isles",
+  "Dawnguard",
+  "Daggerfall",
+  "Bloodmoon",
+  "Shivering Isles correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la chasse de Hircine sur Solstheim ?",
+  "Bloodmoon",
+  "Daggerfall",
+  "Dawnguard",
+  "Tribunal",
+  "Bloodmoon correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la confrontation avec Almalexia à Longsanglot ?",
+  "Tribunal",
+  "The Elder Scrolls Online",
+  "Shivering Isles",
+  "Skyrim",
+  "Tribunal correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la rébellion de Cyrus contre l’Empire ?",
+  "Redguard",
+  "Arena",
+  "Daggerfall",
+  "The Elder Scrolls Online",
+  "Redguard correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Dans quel jeu ou extension apparaît cette intrigue : la Coalescence de Molag Bal ?",
+  "The Elder Scrolls Online",
+  "Oblivion",
+  "Tribunal",
+  "Bloodmoon",
+  "The Elder Scrolls Online correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le grand maître des Lames à Weynon ?",
+  "Jauffre",
+  "Mankar Camoran",
+  "Agronak gro-Malog",
+  "Almalexia",
+  "Jauffre correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel membre des Lames survit à l’assassinat d’Uriel VII dans le tutoriel d’Oblivion ?",
+  "Baurus",
+  "Renard Gris",
+  "Haskill",
+  "Mannimarco",
+  "Baurus correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel nécromancien est l’adversaire principal de la guilde des mages dans Oblivion ?",
+  "Mannimarco",
+  "Mankar Camoran",
+  "Renard Gris",
+  "Jauffre",
+  "Mannimarco correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le mentor du Nérévarine à Balmora ?",
+  "Caius Cosades",
+  "Baurus",
+  "Jauffre",
+  "Agronak gro-Malog",
+  "Caius Cosades correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le chef de la Sixième Maison ?",
+  "Dagoth Ur",
+  "Haskill",
+  "Mannimarco",
+  "Sotha Sil",
+  "Dagoth Ur correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le dieu-poète du Tribunal ?",
+  "Vivec",
+  "Jauffre",
+  "Agronak gro-Malog",
+  "Mannimarco",
+  "Vivec correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le dieu artisan du Tribunal ?",
+  "Sotha Sil",
+  "Agronak gro-Malog",
+  "Haskill",
+  "Mankar Camoran",
+  "Sotha Sil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : la déesse guerrière du Tribunal ?",
+  "Almalexia",
+  "Agronak gro-Malog",
+  "Jauffre",
+  "Vivec",
+  "Almalexia correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le chef de la guilde des voleurs de Cyrodiil sous son identité masquée ?",
+  "Renard Gris",
+  "Haskill",
+  "Agronak gro-Malog",
+  "Almalexia",
+  "Renard Gris correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le compagnon d’arène surnommé Prince Gris ?",
+  "Agronak gro-Malog",
+  "Dagoth Ur",
+  "Caius Cosades",
+  "Mannimarco",
+  "Agronak gro-Malog correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel personnage correspond à cet indice : le majordome de Sheogorath dans Shivering Isles ?",
+  "Haskill",
+  "Agronak gro-Malog",
+  "Dagoth Ur",
+  "Mannimarco",
+  "Haskill correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le monde mortel dans son ensemble cosmologique ?",
+  "Mundus",
+  "Auri-El",
+  "Satakal",
+  "Sithis",
+  "Mundus correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne les ancêtres mythiques des peuples mortels ?",
+  "Ehlnofey",
+  "Auri-El",
+  "Sovngarde",
+  "Anu",
+  "Ehlnofey correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le néant primordial personnifié dans certaines traditions ?",
+  "Sithis",
+  "Ehlnofey",
+  "Mundus",
+  "Padomay",
+  "Sithis correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne la personnification de l’ordre primordial ?",
+  "Anu",
+  "Ehlnofey",
+  "Cairn de l’Âme",
+  "Auri-El",
+  "Anu correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne la force primordiale opposée à Anu ?",
+  "Padomay",
+  "Anu",
+  "Auri-El",
+  "Ehlnofey",
+  "Padomay correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le dieu dragon du temps dans le panthéon aldmeri ?",
+  "Auri-El",
+  "Ruptga",
+  "Ehlnofey",
+  "Sovngarde",
+  "Auri-El correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel dieu rougegarde est aussi appelé Grand Papa ?",
+  "Ruptga",
+  "Auri-El",
+  "Padomay",
+  "Ehlnofey",
+  "Ruptga correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le dieu serpent de la mythologie rougegarde ?",
+  "Satakal",
+  "Sovngarde",
+  "Padomay",
+  "Cairn de l’Âme",
+  "Satakal correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le royaume des morts honorés des Nordiques ?",
+  "Sovngarde",
+  "Cairn de l’Âme",
+  "Mundus",
+  "Auri-El",
+  "Sovngarde correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "2",
+  "Quel terme désigne le plan gouverné par les Maîtres Idéaux ?",
+  "Cairn de l’Âme",
+  "Sovngarde",
+  "Padomay",
+  "Auri-El",
+  "Cairn de l’Âme correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la Nuit des Larmes et le retour des Cinq Cents Compagnons ?",
+  "Ysgramor",
+  "Tiber Septim",
+  "Laloriaran Dynar",
+  "Pélinal Blancserpent",
+  "Ysgramor correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la fondation de la dynastie Reman ?",
+  "Reman Cyrodiil",
+  "Tiber Septim",
+  "Ysgramor",
+  "Vanus Galerion",
+  "Reman Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la conquête de Tamriel avec le Numidium ?",
+  "Tiber Septim",
+  "Pélinal Blancserpent",
+  "Laloriaran Dynar",
+  "Mannimarco",
+  "Tiber Septim correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la guerre contre les Ayléides aux côtés d’Alessia ?",
+  "Pélinal Blancserpent",
+  "Morihaus",
+  "Vanus Galerion",
+  "Tiber Septim",
+  "Pélinal Blancserpent correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la révolte des esclaves aux côtés de Pélinal, sous forme de taureau ?",
+  "Morihaus",
+  "Pélinal Blancserpent",
+  "Vanus Galerion",
+  "Mannimarco",
+  "Morihaus correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la guerre du Diamant, reine de Solitude ?",
+  "Potema",
+  "Morihaus",
+  "Laloriaran Dynar",
+  "Pélinal Blancserpent",
+  "Potema correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la création de la guilde des mages ?",
+  "Vanus Galerion",
+  "Morihaus",
+  "Mannimarco",
+  "Ysgramor",
+  "Vanus Galerion correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la fondation de l’ordre du Ver ?",
+  "Mannimarco",
+  "Reman Cyrodiil",
+  "Potema",
+  "Pélinal Blancserpent",
+  "Mannimarco correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à la première invasion akaviroise repoussée au col de Pale ?",
+  "Reman Cyrodiil",
+  "Potema",
+  "Ysgramor",
+  "Mannimarco",
+  "Reman Cyrodiil correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel personnage historique est associé à le roi des Ayléides qui aida Alessia ?",
+  "Laloriaran Dynar",
+  "Potema",
+  "Vanus Galerion",
+  "Reman Cyrodiil",
+  "Laloriaran Dynar correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel lieu ou objet correspond à la machine divine des Dwemers ?",
+  "Numidium",
+  "Vide rampant",
+  "Mont Écarlate",
+  "Quagmire",
+  "Numidium correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel lieu ou objet correspond à la cité mécanique de Sotha Sil ?",
+  "Cité mécanique",
+  "Fosses",
+  "Vide rampant",
+  "Balfiera",
+  "Cité mécanique correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel lieu ou objet correspond à le royaume de Mehrunes Dagon ?",
+  "Terres mortes",
+  "Havreglace",
+  "Balfiera",
+  "Mont Écarlate",
+  "Terres mortes correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel lieu ou objet correspond à le royaume de Vaermina ?",
+  "Quagmire",
+  "Cité mécanique",
+  "Terres mortes",
+  "Mont Écarlate",
+  "Quagmire correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel lieu ou objet correspond à le royaume de Nocturne ?",
+  "Crépuscule éternel",
+  "Archipel de l’Automne",
+  "Terres mortes",
+  "Quagmire",
+  "Crépuscule éternel correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à le marteau de Kagrenac ?",
+  "Fracasseur (Sunder)",
+  "Lamentation (Keening)",
+  "Garde spectrale (Wraithguard)",
+  "Bâton des vers",
+  "Fracasseur (Sunder) correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à la lame de Kagrenac ?",
+  "Lamentation (Keening)",
+  "Gaiar Alata",
+  "Épée du Croisé",
+  "Garde spectrale (Wraithguard)",
+  "Lamentation (Keening) correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à le gantelet de Kagrenac ?",
+  "Garde spectrale (Wraithguard)",
+  "Bâton des vers",
+  "Lamentation (Keening)",
+  "Fracasseur (Sunder)",
+  "Garde spectrale (Wraithguard) correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à le bâton du roi des vers ?",
+  "Bâton des vers",
+  "Épée du Croisé",
+  "Fracasseur (Sunder)",
+  "Gaiar Alata",
+  "Bâton des vers correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à la lame de Pélinal ?",
+  "Épée du Croisé",
+  "Lamentation (Keening)",
+  "Gaiar Alata",
+  "Bâton des vers",
+  "Épée du Croisé correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à la relique recherchée par les Lames dans Oblivion ?",
+  "Amulette des Rois",
+  "Garde spectrale (Wraithguard)",
+  "Gaiar Alata",
+  "Lamentation (Keening)",
+  "Amulette des Rois correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à le livre qui permet de rejoindre le Paradis de Mankar ?",
+  "Mysterium Xarxes",
+  "Lamentation (Keening)",
+  "Fracasseur (Sunder)",
+  "Gaiar Alata",
+  "Mysterium Xarxes correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom correspond à le nom du paradis de Mankar Camoran ?",
+  "Gaiar Alata",
+  "Bâton des vers",
+  "Garde spectrale (Wraithguard)",
+  "Amulette des Rois",
+  "Gaiar Alata correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le roi dwemer lors de la bataille du Mont Écarlate ?",
+  "Dumac",
+  "Cuhlecain",
+  "Indoril Nerevar",
+  "Versidue-Shaie",
+  "Dumac correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le chef chimer lors de cette bataille ?",
+  "Indoril Nerevar",
+  "Versidue-Shaie",
+  "Reman III",
+  "Lysandus",
+  "Indoril Nerevar correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le roi nordique qui emprisonna Numinex selon la tradition ?",
+  "Olaf le Borgne",
+  "Zurin Arctus",
+  "Reman III",
+  "Lysandus",
+  "Olaf le Borgne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le premier Potentat akavirois ?",
+  "Versidue-Shaie",
+  "Olaf le Borgne",
+  "Dumac",
+  "Reman III",
+  "Versidue-Shaie correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le mage de guerre impérial associé au Mantella ?",
+  "Zurin Arctus",
+  "Olaf le Borgne",
+  "Indoril Nerevar",
+  "Lysandus",
+  "Zurin Arctus correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le roi de Daggerfall dont le fantôme hante la ville ?",
+  "Lysandus",
+  "Olaf le Borgne",
+  "Dumac",
+  "Reman III",
+  "Lysandus correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le dernier empereur de la dynastie Reman ?",
+  "Reman III",
+  "Zurin Arctus",
+  "Versidue-Shaie",
+  "Olaf le Borgne",
+  "Reman III correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel nom est associé à cet épisode ou personnage ancien : le souverain assassiné avant l’ascension de Tiber Septim ?",
+  "Cuhlecain",
+  "Lysandus",
+  "Olaf le Borgne",
+  "Versidue-Shaie",
+  "Cuhlecain correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom correspond à cette figure mythologique : le dieu-chat filou de la tradition khajiit ?",
+  "Rajhin",
+  "Azurah",
+  "Hermorah",
+  "Y’ffre",
+  "Rajhin correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom correspond à cette figure mythologique : la figure lunaire associée à la création des Khajiits ?",
+  "Azurah",
+  "Kyne",
+  "Rajhin",
+  "Hermorah",
+  "Azurah correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom correspond à cette figure mythologique : le dieu des secrets dans la tradition khajiit ?",
+  "Hermorah",
+  "Rajhin",
+  "Kyne",
+  "Y’ffre",
+  "Hermorah correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom correspond à cette figure mythologique : le dieu des vents et de la tempête dans la tradition nordique ?",
+  "Kyne",
+  "Hermorah",
+  "Azurah",
+  "Rajhin",
+  "Kyne correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel nom correspond à cette figure mythologique : le dieu de la végétation et des forêts chez les Bosmers ?",
+  "Y’ffre",
+  "Hermorah",
+  "Kyne",
+  "Azurah",
+  "Y’ffre correspond à cet indice dans l’univers de The Elder Scrolls."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel cri permet de soumettre un dragon dans Dragonborn ?",
+  "Asservissement",
+  "Fendragon",
+  "Souffle ardent",
+  "Déferlement",
+  "Miraak utilise également ce pouvoir."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel dragon ressuscité près de Bosquet-de-Kynes combat le héros ?",
+  "Sahloknir",
+  "Mirmulnir",
+  "Vuljotnaak",
+  "Nahagliiv",
+  "Alduin le ramène à la vie devant Delphine."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel dragon est tué à la tour de guet occidentale ?",
+  "Mirmulnir",
+  "Sahloknir",
+  "Odahviing",
+  "Vulthuryol",
+  "Son âme révèle la nature du Dovahkiin."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel prêtre-dragon porte un masque augmentant la magie de feu ?",
+  "Ahzidal",
+  "Dukaan",
+  "Zahkriisos",
+  "Krosis",
+  "Son masque est obtenu sur Solstheim."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel prêtre-dragon est lié à la magie de glace sur Solstheim ?",
+  "Dukaan",
+  "Ahzidal",
+  "Zahkriisos",
+  "Morokei",
+  "Son masque renforce les dégâts de glace."
+ ],
+ [
+  "Skyrim",
+  "4",
+  "Quel prêtre-dragon de Solstheim est lié à la foudre ?",
+  "Zahkriisos",
+  "Dukaan",
+  "Ahzidal",
+  "Vokun",
+  "Son masque renforce la magie de foudre."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel masque apparaît lorsque les huit masques principaux sont placés à Bromjunaar ?",
+  "Konahrik",
+  "Morokei",
+  "Volsung",
+  "Otar",
+  "Le masque de bois donne accès au sanctuaire ancien."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel personnage guide le héros dans la quête de l’Aetherium ?",
+  "Katria",
+  "Serana",
+  "Mjoll",
+  "Karliah",
+  "Son fantôme accompagne la recherche de la forge."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quelle relique permet de conserver deux pouvoirs de pierres gardiennes ?",
+  "Couronne d’Aetherium",
+  "Bouclier d’Auriel",
+  "Masque de Clavicus Vile",
+  "Anneau de Hircine",
+  "La couronne est l’un des objets de la forge d’Aetherium."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel mage de Fortdhiver mène une expérience sur la disparition des Dwemers ?",
+  "Arniel Gane",
+  "Tolfdir",
+  "Phinis Gestor",
+  "Drevis Neloren",
+  "Il utilise notamment Lamentation et une gemme déformée."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel personnage possède le rossignol comme affiliation secrète et aide le héros contre Mercer ?",
+  "Karliah",
+  "Vex",
+  "Tonilia",
+  "Sapphire",
+  "Elle est une ancienne partenaire de Gallus."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel objet les Rossignols doivent-ils rendre au Sépulcre du Crépuscule ?",
+  "Clé squelette",
+  "Étoile d’Azura",
+  "Œil de Magnus",
+  "Amulette des Rois",
+  "La clé appartient à Nocturne."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel elfe des neiges garde le sanctuaire d’Auriel ?",
+  "Gelebor",
+  "Vyrthur",
+  "Calcelmo",
+  "Neloth",
+  "Gelebor est un chevalier-paladin."
+ ],
+ [
+  "Skyrim",
+  "3",
+  "Quel elfe des neiges a créé la prophétie de la Tyrannie du Soleil ?",
+  "Vyrthur",
+  "Gelebor",
+  "Miraak",
+  "Savos Aren",
+  "Il voulait se venger d’Auriel."
+ ],
+ [
+  "Histoire",
+  "3",
+  "En quelle année commence la Crise d’Oblivion ?",
+  "3E 433",
+  "4E 201",
+  "3E 427",
+  "2E 582",
+  "Elle marque la fin de la Troisième Ère."
+ ],
+ [
+  "Histoire",
+  "3",
+  "En quelle année se déroule Skyrim ?",
+  "4E 201",
+  "4E 175",
+  "3E 433",
+  "2E 896",
+  "La guerre civile se déroule en 4E 201."
+ ],
+ [
+  "Histoire",
+  "3",
+  "En quelle année se déroule Morrowind ?",
+  "3E 427",
+  "3E 433",
+  "4E 201",
+  "2E 582",
+  "Le Nérévarine arrive en 3E 427."
+ ],
+ [
+  "Histoire",
+  "4",
+  "En quelle année se déroule principalement Daggerfall ?",
+  "3E 405",
+  "3E 399",
+  "3E 427",
+  "4E 1",
+  "L’agent impérial arrive dans la baie d’Iliaque en 3E 405."
+ ],
+ [
+  "Histoire",
+  "4",
+  "En quelle année se déroule principalement ESO à son lancement ?",
+  "2E 582",
+  "2E 896",
+  "3E 1",
+  "1E 700",
+  "La guerre des Trois Étendards se déroule durant l’Interrègne."
+ ],
+ [
+  "Histoire",
+  "4",
+  "En quelle année commence la Grande Guerre ?",
+  "4E 171",
+  "4E 175",
+  "4E 201",
+  "4E 5",
+  "Le Domaine aldmeri attaque l’Empire en 4E 171."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quel événement ravage Vvardenfell en 4E 5 ?",
+  "Année Rouge",
+  "Nuit des Larmes",
+  "Marche Grise",
+  "Déformation de l’Ouest",
+  "La chute de Baar Dau provoque une catastrophe au Mont Écarlate."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel texte de Vivec contient les 36 sermons ?",
+  "Les 36 Leçons de Vivec",
+  "Le Monomythe",
+  "Le Chant de Pélinal",
+  "Le Livre du Dragon-né",
+  "Ces sermons mêlent mythologie et enseignements ésotériques."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel concept est associé à la conscience de l’unité du monde et au maintien du moi ?",
+  "CHIM",
+  "Thu’um",
+  "Tonalité",
+  "Mantella",
+  "Le CHIM est un concept ésotérique dont les interprétations varient."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel nom désigne le cycle cosmique dans plusieurs traditions de TES ?",
+  "Kalpa",
+  "Dragonbreak",
+  "Aurbis",
+  "Sovngarde",
+  "Le kalpa désigne un cycle du monde."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel terme englobe la totalité cosmologique dans les récits de création ?",
+  "Aurbis",
+  "Mundus",
+  "Nirn",
+  "Tamriel",
+  "L’Aurbis comprend les différents plans de l’existence."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Quel objet alimente le Numidium lors des événements de Daggerfall ?",
+  "Mantella",
+  "Cœur de Lorkhan",
+  "Œil de Magnus",
+  "Baar Dau",
+  "Le Mantella remplace le Cœur comme source de puissance."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quels sont les deux principaux satellites visibles de Nirn ?",
+  "Masser et Secunda",
+  "Magnus et Lorkhan",
+  "Anu et Padomay",
+  "Akatosh et Arkay",
+  "Les deux lunes sont aussi appelées Jode et Jone."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel nom porte le passage spirituel rougegarde vers l’au-delà ?",
+  "Les Rivages lointains",
+  "Sovngarde",
+  "Apocrypha",
+  "Havreglace",
+  "Les Rivages lointains sont liés à la tradition de Yokuda."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel prince est associé aux chemins non empruntés dans ESO ?",
+  "Ithelia",
+  "Jyggalag",
+  "Péryite",
+  "Vaermina",
+  "Ithelia est liée aux possibilités et aux chemins du destin."
+ ],
+ [
+  "Divinités",
+  "3",
+  "Quel prince possède un compagnon nommé Barbas ?",
+  "Clavicus Vile",
+  "Malacath",
+  "Sanghin",
+  "Namira",
+  "Barbas apparaît souvent sous forme de chien."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel objet doit être détruit pour libérer le Cœur dans Morrowind ?",
+  "Les enchantements qui le lient",
+  "Le Numidium entier",
+  "L’Amulette des Rois",
+  "La Tour Adamantine",
+  "Les outils de Kagrenac servent à rompre les enchantements du Cœur."
+ ],
+ [
+  "Jeux et quêtes",
+  "4",
+  "Quel nom porte le second Numidium construit par Dagoth Ur ?",
+  "Akulakhan",
+  "Anumidium",
+  "Mantella",
+  "Baar Dau",
+  "Akulakhan est construit sous le Mont Écarlate."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel est le nom de la cité principale de Tribunal ?",
+  "Longsanglot",
+  "Balmora",
+  "Ald’ruhn",
+  "Vivec",
+  "L’extension conduit le joueur dans la capitale de Morrowind."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Quel est le nom de la guilde de guerriers de Blancherive ?",
+  "Les Compagnons",
+  "Les Lames",
+  "Les Rossignols",
+  "Les Grises-Barbes",
+  "La réponse est Les Compagnons."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Quelle ville abrite l’Académie des mages de Bordeciel ?",
+  "Fortdhiver",
+  "Morthal",
+  "Épervine",
+  "Aubétoile",
+  "La réponse est Fortdhiver."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Quel peuple vivait à Griffenoire avant sa disparition ?",
+  "Dwemers",
+  "Khajiits",
+  "Rougegardes",
+  "Impériaux",
+  "La réponse est Dwemers."
+ ],
+ [
+  "Skyrim",
+  "0",
+  "Quel animal est associé aux transformations du Cercle des Compagnons ?",
+  "Loup",
+  "Ours",
+  "Tigre",
+  "Renard",
+  "La réponse est Loup."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel jarl est surnommé le Grand ?",
+  "Balgruuf",
+  "Siddgeir",
+  "Skald",
+  "Igrod",
+  "La réponse est Balgruuf."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel dieu les Sombrages défendent-ils particulièrement ?",
+  "Talos",
+  "Arkay",
+  "Julianos",
+  "Mara",
+  "La réponse est Talos."
+ ],
+ [
+  "Skyrim",
+  "1",
+  "Quel nom porte la forge des Compagnons ?",
+  "Forgeciel",
+  "Forge d’Aetherium",
+  "Forge de la Lune",
+  "Forge de Mor Khazgur",
+  "La réponse est Forgeciel."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel cri permet de devenir intangible ?",
+  "Forme éthérée",
+  "Fendragon",
+  "Souffle glacé",
+  "Ralentissement",
+  "La réponse est Forme éthérée."
+ ],
+ [
+  "Skyrim",
+  "2",
+  "Quel cri permet de détecter les êtres vivants ?",
+  "Perception de l’aura",
+  "Déferlement",
+  "Désarmement",
+  "Marque mortelle",
+  "La réponse est Perception de l’aura."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quelle province est au centre de Tamriel ?",
+  "Cyrodiil",
+  "Bordeciel",
+  "Morrowind",
+  "Elsweyr",
+  "La réponse est Cyrodiil."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quel peuple est aussi appelé Elfes des bois ?",
+  "Bosmers",
+  "Altmers",
+  "Dunmers",
+  "Orsimers",
+  "La réponse est Bosmers."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quel peuple est aussi appelé Hauts-Elfes ?",
+  "Altmers",
+  "Bosmers",
+  "Dunmers",
+  "Maormers",
+  "La réponse est Altmers."
+ ],
+ [
+  "Histoire",
+  "0",
+  "Quel peuple est aussi appelé Orsimers ?",
+  "Orques",
+  "Argoniens",
+  "Khajiits",
+  "Brétons",
+  "La réponse est Orques."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Quel peuple est associé aux arbres Hist ?",
+  "Argoniens",
+  "Khajiits",
+  "Bosmers",
+  "Nordiques",
+  "La réponse est Argoniens."
+ ],
+ [
+  "Histoire",
+  "1",
+  "Quel peuple a quitté Yokuda pour rejoindre Tamriel ?",
+  "Rougegardes",
+  "Nordiques",
+  "Brétons",
+  "Impériaux",
+  "La réponse est Rougegardes."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Quelle maison de Morrowind est particulièrement connue pour ses mages ?",
+  "Telvanni",
+  "Hlaalu",
+  "Rédoran",
+  "Dres",
+  "La réponse est Telvanni."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Quelle maison de Morrowind est particulièrement associée à la tradition guerrière ?",
+  "Rédoran",
+  "Telvanni",
+  "Hlaalu",
+  "Dres",
+  "La réponse est Rédoran."
+ ],
+ [
+  "Histoire",
+  "2",
+  "Quelle maison est historiquement associée au commerce et aux liens avec l’Empire ?",
+  "Hlaalu",
+  "Rédoran",
+  "Telvanni",
+  "Indoril",
+  "La réponse est Hlaalu."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quelle alliance d’ESO regroupe Nordiques, Dunmers et Argoniens ?",
+  "Pacte de Cœurébène",
+  "Alliance de Daguefilante",
+  "Domaine aldmeri",
+  "Ordre de la Flamme",
+  "La réponse est Pacte de Cœurébène."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quelle alliance d’ESO regroupe Brétons, Orques et Rougegardes ?",
+  "Alliance de Daguefilante",
+  "Pacte de Cœurébène",
+  "Domaine aldmeri",
+  "Ordre de la Flamme",
+  "La réponse est Alliance de Daguefilante."
+ ],
+ [
+  "Histoire",
+  "3",
+  "Quelle alliance d’ESO regroupe Altmers, Bosmers et Khajiits ?",
+  "Domaine aldmeri",
+  "Pacte de Cœurébène",
+  "Alliance de Daguefilante",
+  "Ordre de la Flamme",
+  "La réponse est Domaine aldmeri."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel épisode principal se déroule à Vvardenfell ?",
+  "Morrowind",
+  "Oblivion",
+  "Skyrim",
+  "Arena",
+  "La réponse est Morrowind."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel épisode principal se déroule principalement en Cyrodiil ?",
+  "Oblivion",
+  "Morrowind",
+  "Skyrim",
+  "Daggerfall",
+  "La réponse est Oblivion."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel est le premier épisode principal de TES ?",
+  "Arena",
+  "Daggerfall",
+  "Morrowind",
+  "Oblivion",
+  "La réponse est Arena."
+ ],
+ [
+  "Jeux et quêtes",
+  "0",
+  "Quel épisode est le cinquième jeu principal ?",
+  "Skyrim",
+  "Arena",
+  "Oblivion",
+  "Morrowind",
+  "La réponse est Skyrim."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Quelle extension de Skyrim permet de visiter Apocrypha ?",
+  "Dragonborn",
+  "Hearthfire",
+  "Dawnguard",
+  "Bloodmoon",
+  "La réponse est Dragonborn."
+ ],
+ [
+  "Jeux et quêtes",
+  "1",
+  "Quelle extension de Skyrim introduit la construction de maisons ?",
+  "Hearthfire",
+  "Dragonborn",
+  "Dawnguard",
+  "Tribunal",
+  "La réponse est Hearthfire."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel ordre est au centre de Knights of the Nine ?",
+  "Les Chevaliers des Neuf",
+  "Les Lames",
+  "Les Rossignols",
+  "Les Compagnons",
+  "La réponse est Les Chevaliers des Neuf."
+ ],
+ [
+  "Jeux et quêtes",
+  "2",
+  "Quel adversaire principal affronte le héros dans Knights of the Nine ?",
+  "Umaril",
+  "Dagoth Ur",
+  "Miraak",
+  "Jagar Tharn",
+  "La réponse est Umaril."
+ ],
+ [
+  "Divinités",
+  "0",
+  "Quel prince est connu pour son aversion envers les morts-vivants ?",
+  "Méridia",
+  "Molag Bal",
+  "Namira",
+  "Vaermina",
+  "La réponse est Méridia."
+ ],
+ [
+  "Divinités",
+  "1",
+  "Quel prince est associé à la connaissance interdite ?",
+  "Hermaeus Mora",
+  "Hircine",
+  "Sanghin",
+  "Malacath",
+  "La réponse est Hermaeus Mora."
+ ],
+ [
+  "Divinités",
+  "2",
+  "Quel prince possède un royaume appelé les Îles Trémensides ?",
+  "Sheogorath",
+  "Jyggalag",
+  "Azura",
+  "Nocturne",
+  "La réponse est Sheogorath."
+ ],
+ [
+  "Divinités",
+  "3",
+  "Quel prince règne sur le royaume de Moonshadow ?",
+  "Azura",
+  "Méphala",
+  "Namira",
+  "Vaermina",
+  "La réponse est Azura."
+ ],
+ [
+  "Cosmologie",
+  "0",
+  "Quel continent est la scène principale des jeux TES ?",
+  "Tamriel",
+  "Akavir",
+  "Atmora",
+  "Yokuda",
+  "La réponse est Tamriel."
+ ],
+ [
+  "Cosmologie",
+  "3",
+  "Quel nom est donné à la voix draconique ?",
+  "Thu’um",
+  "CHIM",
+  "Mantella",
+  "Numidium",
+  "La réponse est Thu’um."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Dans le Monomythe, quel nom est donné à l’âme d’Anu ?",
+  "Anui-El",
+  "Sithis",
+  "Lorkhan",
+  "Magnus",
+  "Anui-El est présenté comme l’âme d’Anu dans le récit altmeri."
+ ],
+ [
+  "Cosmologie",
+  "4",
+  "Dans la tradition altmeri, quel être est présenté comme l’âme d’Anui-El ?",
+  "Auri-El",
+  "Shor",
+  "Trinimac",
+  "Mara",
+  "Auri-El est associé au temps dans cette tradition."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel peuple d’Akavir est décrit comme des hommes-serpents ?",
+  "Tsaesci",
+  "Tang Mo",
+  "Ka Po’Tun",
+  "Kamal",
+  "Les descriptions des Tsaesci varient selon les sources de Tamriel."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel peuple d’Akavir est associé aux singes ?",
+  "Tang Mo",
+  "Tsaesci",
+  "Kamal",
+  "Ka Po’Tun",
+  "Les Tang Mo sont décrits dans le livre Akavir mystérieux."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel peuple d’Akavir est associé aux tigres ?",
+  "Ka Po’Tun",
+  "Tang Mo",
+  "Kamal",
+  "Tsaesci",
+  "Leur souverain mythique est Tosh Raka."
+ ],
+ [
+  "Histoire",
+  "4",
+  "Quel peuple d’Akavir est décrit comme des démons des neiges ?",
+  "Kamal",
+  "Tang Mo",
+  "Tsaesci",
+  "Ka Po’Tun",
+  "Les Kamal ont notamment envahi Tamriel pendant la Deuxième Ère."
+ ],
+ [
+  "Jeux et quêtes",
+  "4",
+  "Quel nom porte la maladie divine transmise par Dagoth Ur ?",
+  "Corprus",
+  "Porphyrie vampirique",
+  "Ataxie",
+  "Fièvre des os",
+  "Le Nérévarine reçoit un traitement de Divayth Fyr."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel mage dirige Tel Fyr dans Morrowind ?",
+  "Divayth Fyr",
+  "Neloth",
+  "Aryon",
+  "Baladas Demnevanni",
+  "Divayth Fyr étudie notamment le Corprus."
+ ],
+ [
+  "Jeux et quêtes",
+  "4",
+  "Quel mage Telvanni siège à Tel Vos ?",
+  "Aryon",
+  "Neloth",
+  "Divayth Fyr",
+  "Gothren",
+  "Aryon soutient la candidature du Nérévarine comme Hortator."
+ ],
+ [
+  "Jeux et quêtes",
+  "3",
+  "Quel nom porte le titre de chef de guerre des Grandes Maisons dans Morrowind ?",
+  "Hortator",
+  "Nérévarine",
+  "Archimage",
+  "Prélat",
+  "Le héros doit être reconnu comme Hortator par plusieurs maisons."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel dieu aldmeri est associé aux généalogies et aux secrets du savoir ?",
+  "Xarxes",
+  "Syrabane",
+  "Phynaster",
+  "Trinimac",
+  "Xarxes est notamment associé à l’écriture et aux lignées."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel dieu aldmeri est connu comme le dieu des mages ?",
+  "Syrabane",
+  "Xarxes",
+  "Phynaster",
+  "Trinimac",
+  "Syrabane est associé à la magie et aux apprentis."
+ ],
+ [
+  "Divinités",
+  "4",
+  "Quel héros divin altmeri aurait appris à son peuple à vivre plus longtemps ?",
+  "Phynaster",
+  "Syrabane",
+  "Xarxes",
+  "Auri-El",
+  "La tradition lui attribue une manière de marcher qui prolonge la vie."
+ ]
+]; const app=document.getElementById('app'),levels=['Novice','Adepte','Expert','Légendaire','Divine'];const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let profile={games:0,correct:0,total:0,best:0,xp:0,perfect:0,survival:0,divine:0,by:{}};try{Object.assign(profile,JSON.parse(localStorage.getItem('tamrielV2')||'{}'));profile.best=Math.max(profile.best,Number(localStorage.getItem('tamrielRecord')||0))}catch(e){}let cfg={cat:'Tous',level:'2',range:'mix',mode:'classic',type:'qcm',count:'10'},qs=[],i=0,score=0,streak=0,best=0,history=[],locked=false,timer=null,left=0,active=false;const save=()=>{try{localStorage.setItem('tamrielV2',JSON.stringify(profile))}catch(e){}};const stop=()=>{clearInterval(timer);timer=null};const leave=()=>{if(active&&!confirm('Abandonner cette épreuve ?'))return false;active=false;stop();return true};const options=(arr,val)=>arr.map(([v,t])=>`<option value="${v}" ${v===val?'selected':''}>${t}</option>`).join('');function pool(){return bank.filter(q=>(cfg.cat==='Tous'||q[0]===cfg.cat)&&(cfg.range==='pure'?+q[1]===+cfg.level:+q[1]<=+cfg.level))}function home(){if(!leave())return;app.innerHTML=`<div class="grid"><div class="stat"><b>${bank.length}</b>Questions</div><div class="stat"><b>${profile.xp}</b>XP</div></div><div class="panel"><b>🪙 ${profile.coins} Septims</b></div><div class="panel"><h2>Configurer une épreuve</h2><label>Domaine</label><select id="cat">${options(['Tous',...new Set(bank.map(q=>q[0]))].map(x=>[x,x]),cfg.cat)}</select><label>Difficulté</label><select id="level">${options(levels.map((x,j)=>[String(j),x]),cfg.level)}</select><label>Sélection</label><select id="range">${options([['mix','Progressive'],['pure','Difficulté pure']],cfg.range)}</select><label>Mode</label><select id="mode">${options([['classic','Classique'],['survival','Survie : une erreur élimine'],['timed','Chrono : 20 secondes par question']],cfg.mode)}</select><label>Réponses</label><select id="type">${options([['qcm','QCM'],['free','Réponse libre'],['mixed','Alternance']],cfg.type)}</select><label>Nombre de questions</label><select id="count">${options([5,10,20,40,100,10000].map(n=>[String(n),n===10000?'Toutes':n]),cfg.count)}</select><p id="available"></p><button class="primary" onclick="start()">ENTRER DANS LES ARCHIVES</button></div>`;for(let k in cfg)document.getElementById(k).onchange=e=>{cfg[k]=e.target.value;available()};available()}function available(){document.getElementById('available').textContent=pool().length+' questions disponibles · '+Math.min(+cfg.count,pool().length)+' dans cette partie'}function start(){let eligible=pool(),seen=new Set(profile.seenV5||[]),fresh=shuffle(eligible.filter(q=>!seen.has(q[2]))),used=shuffle(eligible.filter(q=>seen.has(q[2])));qs=fresh.concat(used).slice(0,+cfg.count);if(!qs.length)return;i=score=streak=best=0;history=[];active=true;quiz()}function quiz(){stop();locked=false;let q=qs[i],free=cfg.type==='free'||cfg.type==='mixed'&&i%2===1;app.innerHTML=`<div class="panel"><small>Question ${i+1}/${qs.length} · Score ${score} · Série ${streak}</small><progress value="${i}" max="${qs.length}"></progress><p><small>${q[0]} · ${levels[+q[1]]}</small> <b id="clock"></b></p><h2>${q[2]}</h2><div id="answers"></div><div id="feedback"></div></div>`;let a=document.getElementById('answers');if(free){a.innerHTML='<form id="free"><input id="response" placeholder="Ta réponse" autocomplete="off" required><button class="primary">Valider</button></form>';document.getElementById('free').onsubmit=e=>{e.preventDefault();answer(document.getElementById('response').value)}}else shuffle(q.slice(3,7)).forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>answer(x);a.append(b)});if(cfg.mode==='timed'){left=20;let c=document.getElementById('clock');c.textContent=left+' s';timer=setInterval(()=>{c.textContent=--left+' s';if(left<=0)answer('')},1000)}}const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]/g,'');function answer(a){if(locked)return;locked=true;stop();let q=qs[i],ok=!!a&&norm(a)===norm(q[3]);let seen=new Set(profile.seenV5||[]),eligible=pool();if(eligible.every(x=>seen.has(x[2])))for(let x of eligible)seen.delete(x[2]);seen.add(q[2]);profile.seenV5=[...seen];save();if(ok){profile.coins+=rewards[+q[1]];save();score++;streak++;best=Math.max(best,streak)}else streak=0;history.push({q,a,ok});document.querySelectorAll('#answers button,#answers input').forEach(b=>{b.disabled=true;if(b.textContent===q[3])b.classList.add('good');else if(b.textContent===a)b.classList.add('bad')});let f=document.getElementById('feedback');f.innerHTML=`<h3>${ok?'✓ Bonne réponse · +'+rewards[+q[1]]+' Septims':'✗ '+(a?'Réponse incorrecte':'Temps écoulé')}</h3><p>Réponse : <b>${q[3]}</b></p><p>${q[7]}</p><button class="primary" onclick="next()">${i+1===qs.length||cfg.mode==='survival'&&!ok?'Résultats':'Continuer'}</button>`;if(!ok&&a&&(cfg.type==='free'||cfg.type==='mixed'&&i%2===1)){let b=document.createElement('button');b.textContent='Ma réponse était équivalente (auto-correction)';b.onclick=()=>{history.at(-1).ok=true;score++;streak=0;f.querySelector('h3').textContent='✓ Réponse auto-validée';b.remove()};f.append(b)}}function next(){if(!locked||!active)return;if(++i>=qs.length||cfg.mode==='survival'&&!history.at(-1).ok)finish();else quiz()}function finish(){active=false;stop();let pct=Math.round(score/history.length*100);profile.games++;profile.correct+=score;profile.total+=history.length;profile.best=Math.max(profile.best,pct);profile.xp+=history.reduce((s,h)=>s+(h.ok?10*(1+Number(h.q[1])):0),0);if(pct===100&&history.length>=5)profile.perfect++;if(cfg.mode==='survival')profile.survival=Math.max(profile.survival,score);profile.divine+=history.filter(h=>h.ok&&+h.q[1]===4).length;for(let h of history){let v=profile.by[h.q[0]]??={c:0,t:0};v.t++;v.c+=Number(h.ok)}recordRun(pct);save();app.innerHTML=`<div class="panel"><h2>Épreuve terminée</h2><div class="stat"><b>${pct}%</b>${score}/${history.length} bonnes réponses</div><p>Meilleure série : ${best} · XP total : ${profile.xp}</p><button class="primary" onclick="home()">Nouvelle épreuve</button></div><h2>Rapport</h2>`;for(let h of history){let d=document.createElement('div');d.className='panel';let title=document.createElement('b');title.textContent=(h.ok?'✓ ':'✗ ')+h.q[2];let p=document.createElement('p');p.textContent='Ta réponse : '+(h.a||'—')+' · Solution : '+h.q[3];d.append(title,p,document.createTextNode(h.q[7]));app.append(d)}}function oldStats(){if(!leave())return;let rank=profile.xp>=3000?'Maître des archives':profile.xp>=1000?'Prêtre de la Phalène':profile.xp>=300?'Érudit':'Voyageur';let achievements=[['Premier pas',profile.games>=1],['Sans faute',profile.perfect>=1],['Survivant',profile.survival>=5],['Savoir divin',profile.divine>=5],['Cent réponses',profile.correct>=100],['Maître des archives',profile.xp>=3000]];app.innerHTML=`<div class="panel"><h2>${rank}</h2><div class="grid">${[['XP',profile.xp],['Parties',profile.games],['Record',profile.best+'%'],['Précision',profile.total?Math.round(profile.correct/profile.total*100)+'%':'—']].map(([k,v])=>`<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div></div><h2>Succès</h2>${achievements.map(([n,v])=>`<div class="panel">${v?'🏆':'🔒'} ${n}</div>`).join('')}<h2>Maîtrise par domaine</h2>${Object.entries(profile.by).map(([k,v])=>`<p>${k} · ${v.c}/${v.t}<progress value="${v.c}" max="${v.t}"></progress></p>`).join('')||'<p>Termine une épreuve pour commencer.</p>'}<small>Progression enregistrée sur ce navigateur.</small>`}
 const races=['Nordique','Impérial','Bréton','Rougegarde','Dunmer','Altmer','Bosmer','Orque','Khajiit','Argonien'];
 const titles=[['Voyageur',0],['Apprenti des archives',300],['Érudit',1000],['Prêtre de la Phalène',3000],['Dovahkiin',6000],['Nérévarine',10000],['Maître du CHIM',20000]];
 const emblems=[['✧',0],['⚔',300],['☾',1000],['♜',3000],['♛',6000],['☀',10000]];
@@ -89,4 +3076,4 @@ function craft(id){if(profile.dust<10||profile.relics[id]||!items.some(x=>x.id==
 
 document.getElementById("relicNav").addEventListener("click",openRelicPage);home();
 </script>
-</html>
+ </html>
